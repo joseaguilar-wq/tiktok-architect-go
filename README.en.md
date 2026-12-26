@@ -274,7 +274,7 @@ If your export won't read, check that you downloaded it from TikTok Studio on th
 
 TikTok Architect is part of the **Architect series**: Claude Code plugins that interview you and build your own agent
 for Instagram, YouTube, LinkedIn, TikTok, replicas, trading and founders. Made by [Enrique Rocha](https://www.tododeia.com)
-(@soyenriquerocha) for the [tododeia](https://www.tododeia.com) community, as part of the Claude Marathon 2026.
+(@soyenriquerocha) for the [tododeia](https://www.tododeia.com) community.
 
 ## License
 
