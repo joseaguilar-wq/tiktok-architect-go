@@ -22,4 +22,4 @@ que pide «NOMBRE», dilo y espera su decisión; no la saltes en silencio.
 12. **Música de la biblioteca comercial.** La cuenta es de empresa.
 13. **Identidad visual.** El color de la marca es el naranja `#FB670B`. Logos y tipografías, los del manual de marca:
     no los redibujes ni los generes.
-14. **Servicios externos.** No se conecta ningún servicio a la cuenta sin el visto bueno de Inteligencia Operativa.
+14. **Servicios externos.** No se conecta ningún servicio externo a la cuenta.

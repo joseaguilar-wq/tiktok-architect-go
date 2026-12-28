@@ -102,7 +102,7 @@ así que allá no la uses para publicar.
 8. **Camino a mano (sin conector).** Entrega la lista para subirlo desde la app: archivo, descripción para copiar,
    privacidad, interruptor de contenido comercial, etiqueta de IA si aplica, música, y pasar Content Check Lite (el
    aviso de TikTok que dice si el video podría no entrar a «Para ti») antes de publicar. No sugieras servicios de
-   terceros para programar: en Grupo Ortiz un conector solo se agrega con el visto bueno de Inteligencia Operativa.
+   terceros para programar: en Grupo Ortiz no se agregan conectores.
    **Listo cuando** la lista está en `recibo.md`.
 
 9. **Cerrar.** `recibo.md` con estado, vía, privacidad, fecha y el id del post. Con «sí», la línea en

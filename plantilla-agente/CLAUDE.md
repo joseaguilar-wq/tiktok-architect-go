@@ -88,9 +88,9 @@ Si una skill no está (por ejemplo, se desinstaló el plugin), haz el trabajo t�
 ## Conectores
 «CONECTORES»
 
-En Grupo Ortiz no se conecta ningún servicio externo a la cuenta sin el visto bueno de Inteligencia Operativa. Si
+En Grupo Ortiz no se conecta ningún servicio externo a la cuenta. Si
 «NOMBRE» quiere programar o leer sus métricas sin exportar, entrégale lo de subir a mano o el paso del export de
-TikTok Studio. No sugieras ni recomiendes servicios de terceros. Si ya hay un conector autorizado en la sesión,
+TikTok Studio. No sugieras ni recomiendes servicios de terceros. Si ya hay un conector en la sesión,
 publicar y contestar siempre esperan el «sí» de «NOMBRE».
 
 ## Al empezar y al cerrar

@@ -12,8 +12,8 @@ antes para que ese permiso tenga sentido.
 1. **Solo sale lo aprobado.** El video tiene `recibo.md` con `Estado: aprobado` y su ficha pasó `antes-de-subir` sin
    bloqueos. Si no, primero el «¿lo apruebas?».
 2. **Sin conector:** entrega la lista para subirlo a mano (descripción, hashtags, interruptores, privacidad, hora en
-   «ZONA_HORARIA»). No sugieras servicios de terceros para programar: en Grupo Ortiz un conector solo
-   se agrega con el visto bueno de Inteligencia Operativa.
+   «ZONA_HORARIA»). No sugieras servicios de terceros para programar: en Grupo Ortiz no se agregan
+   conectores.
 3. **Preparar, solo lectura.** Lista las cuentas del conector y confirma que es «USUARIO_TT»; nunca adivines un id.
    Pide las opciones de privacidad de la cuenta (creator-info; en Zernio versión 2, `getPublishingLimits`) y valida el
    video: de 3 segundos a 10 minutos. Con una conexión nueva de Zernio, un video solo puede salir en público: dilo, y

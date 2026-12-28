@@ -3,6 +3,12 @@
 Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones [semver](https://semver.org/lang/es/).
 
+## 1.1.0-go.2 — 2026-12-28
+
+### Cambiado
+- Servicios externos: no se conectan a las cuentas de la empresa.
+- Guía para Marketing: pasos de preparación con la cuenta de la empresa.
+
 ## 1.1.0-go.1 — 2026-12-28
 
 Primera versión publicada para Grupo Ortiz.

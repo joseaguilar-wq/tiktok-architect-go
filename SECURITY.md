@@ -2,7 +2,7 @@
 
 ## Cómo reportar un problema
 Si encuentras una forma de que el asistente publique, mande mensajes o gaste sin tu «sí», o de que lea un archivo de
-llaves, avisa a Inteligencia Operativa de Grupo Ortiz. Incluye qué escribiste, qué pasó y qué esperabas. Nunca mandes
+llaves, deja de usar esa función y avisa al responsable de tu área. Incluye qué escribiste, qué pasó y qué esperabas. Nunca mandes
 llaves ni contraseñas reales: si una se filtró, cámbiala primero en su servicio.
 
 ## Qué protege la guardia

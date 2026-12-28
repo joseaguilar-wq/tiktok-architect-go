@@ -130,8 +130,8 @@ Pon `Fase: entregado` en el brief. Di en pocas líneas:
   2. «Pídele lo que necesites en palabras normales; por ejemplo: «ármame el lote de esta semana» o «dame ganchos para mi video de <su primer pilar>».»
   3. «Una vez por semana, con el export de TikTok Studio o tus números, dime *evoluciona mi agente* y ajustamos su
      memoria. Exporta cada mes: lo de más de 60 días ya no se recupera.»
-  4. «Para empezar no necesitas ninguna llave ni conectar nada. Si más adelante hace falta un servicio externo,
-     primero se pide el visto bueno de Inteligencia Operativa.»
+  4. «Para empezar no necesitas ninguna llave ni conectar nada: tus números entran con el export de
+     TikTok Studio y los videos los subes tú.»
 
 **Listo cuando** el brief dice `Fase: entregado` y la persona tiene la tabla, los supuestos y los cuatro pasos.
 

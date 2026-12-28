@@ -2,7 +2,7 @@
   "name": "grupo-ortiz",
   "description": "Plugins de Claude revisados para el equipo de Marketing de Grupo Ortiz.",
   "owner": {
-    "name": "Grupo Ortiz, Inteligencia Operativa"
+    "name": "Grupo Ortiz"
   },
   "plugins": [
     {
