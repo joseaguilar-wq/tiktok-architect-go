@@ -5,9 +5,6 @@ Si encuentras una forma de que el asistente publique, mande mensajes o gaste sin
 llaves, avisa a Inteligencia Operativa de Grupo Ortiz. Incluye qué escribiste, qué pasó y qué esperabas. Nunca mandes
 llaves ni contraseñas reales: si una se filtró, cámbiala primero en su servicio.
 
-Si la falla también está en el plugin original, se reporta además a su autor por el canal privado de
-[github.com/soyenriquerocha/tiktok-architect](https://github.com/soyenriquerocha/tiktok-architect/security/advisories/new).
-
 ## Qué protege la guardia
 La guardia (`scripts/guardia.mjs`) es un hook (un programa que corre antes de cada acción de Claude) que viene con el
 plugin. Hace esto:
@@ -54,12 +51,12 @@ plugin. Hace esto:
   - comprar seguidores, likes o vistas, paneles SMM y bots de seguir, dar like o comentar;
   - seguir, dar like, comentar o mandar mensajes en masa por MCP;
   - escribir en un archivo tokens o secretos de TikTok con su valor literal (deben leerse de `process.env`).
-  Además, como en toda la serie, niega automatizar un navegador sobre Instagram, YouTube, LinkedIn o Google Maps.
+  Además niega automatizar un navegador sobre Instagram, YouTube, LinkedIn o Google Maps.
 - **Protege tus llaves**: frena lecturas de `.env` y búsquedas amplias que lo incluirían. Para saber si una llave
   existe, Claude usa `guardia.mjs --revisar NOMBRE`, que responde sí o no sin mostrar el valor.
 
 Las reglas exactas de este plugin están en `scripts/guardia-reglas.json`: primero las de TikTok y al final las
-genéricas de la serie Architect. Gana la primera que casa.
+genéricas. Gana la primera que casa.
 
 ## Qué no protege
 - Lo que apruebas tú: si dices «sí», la acción pasa.
