@@ -72,7 +72,7 @@ En la carpeta actual busca `.arquitecto/brief.md`, `CLAUDE.md`, `memoria/` y `ES
 **Listo cuando** sabes si es nueva, retomada o puesta al día.
 
 ### 2. Entrevistar
-Primero lee [references/grupo-ortiz.md](references/grupo-ortiz.md): son los campos y las reglas de marca que esta copia
+Primero lee [references/grupo-ortiz.md](references/grupo-ortiz.md): son los campos y las reglas de marca que este plugin
 ya trae resueltos para Grupo Ortiz. No los preguntes; dilos en «Supuse esto».
 Sigue [references/entrevista.md](references/entrevista.md): qué preguntar, en qué orden, qué suponer y cómo cada
 respuesta se vuelve un campo. Si la persona pegó cómo trabaja, textos suyos o un export, úsalo y no se lo vuelvas a
@@ -84,7 +84,7 @@ Después de cada mensaje, actualiza `.arquitecto/brief.md` (`Fase: entrevista`).
 
 ### 3. Plan y «sí»
 1. Escribe `.arquitecto/respuestas.json` con los campos (formato en
-   [references/plantilla-agente.md](references/plantilla-agente.md#respuestas)). En esta copia va sin
+   [references/plantilla-agente.md](references/plantilla-agente.md#respuestas)). En Grupo Ortiz va sin
    conector y sin `mcpServers` (ver
    [conectores.md](references/conectores.md#en-grupo-ortiz-conectores-apagados)); no sugieras servicios de terceros.
 2. Corre el plan (ejecútalo, no lo leas):

@@ -79,7 +79,7 @@ cualquier «MCP de TikTok orgánico» (no existe uno oficial). Nunca: scraping, 
 oficiales que se hacen pasar por la app; la guardia los niega siempre.
 
 ## En Grupo Ortiz: conectores apagados
-La ruta de esta copia es **ninguno**: la persona exporta de TikTok Studio cada lunes. No preguntes por conectores, no
+La ruta en Grupo Ortiz es **ninguno**: la persona exporta de TikTok Studio cada lunes. No preguntes por conectores, no
 sugieras Zernio ni ningún otro servicio y no escribas `mcpServers`. En `CONECTORES` pon «Ninguno: exportas de TikTok
 Studio cada lunes». Conectar un servicio externo a una cuenta de la empresa requiere el visto bueno de Inteligencia
 Operativa: si la persona lo pide, díselo y sigue sin conector. Si ya hay herramientas de un conector en la sesión,

@@ -49,7 +49,7 @@ Antes de preguntar, lee [grupo-ortiz.md](grupo-ortiz.md): trae los campos ya res
    mensajes de interesados por semana».
 2. **¿Cuánto está ese número hoy y de dónde lo sacas (lo pegas, un export, una herramienta conectada)?** →
    `PUNTO_DE_PARTIDA`, `FUENTE_METRICAS`. Si no sabe, `[FALTA: punto de partida; tráelo cuando lo tengas]`.
-3. **Conectores: no se pregunta.** En esta copia de Grupo Ortiz va fijo → `CONECTORES` = «Ninguno: exportas de TikTok
+3. **Conectores: no se pregunta.** En Grupo Ortiz va fijo → `CONECTORES` = «Ninguno: exportas de TikTok
    Studio cada lunes», sin `mcpServers`. Ver [conectores.md](conectores.md#en-grupo-ortiz-conectores-apagados). Usa el
    lugar de esta pregunta para otra que falte.
 

@@ -1,6 +1,6 @@
-# Grupo Ortiz: lo que esta copia ya trae resuelto
+# Grupo Ortiz: lo que ya viene resuelto
 
-Esta copia del plugin es para las cuentas de TikTok de Grupo Ortiz y sus marcas. Lo de aquí no se pregunta en la
+Este plugin es para las cuentas de TikTok de Grupo Ortiz y sus marcas. Lo de aquí no se pregunta en la
 entrevista: se usa y se dice en «Supuse esto». Si la persona corrige un valor, manda lo que ella diga, salvo las
 reglas de marca.
 
