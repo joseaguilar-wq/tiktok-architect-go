@@ -6,8 +6,7 @@ description: >-
   horas, calcula guardados y compartidos por mil vistas y el peso de «Para ti» y Búsqueda, propone qué rehacer y
   revisa si hay una racha que haga pensar en una restricción. Úsala cuando digan «revisa mis números de TikTok»,
   «¿por qué no crece mi cuenta?», «¿me están castigando?», «me quedo en 200 vistas», «qué funcionó esta semana»,
-  aunque no digan «lectura». No es para ver en qué segundo se va la gente (skill donde-se-van) ni para saber si ya
-  puedes cobrar (skill umbral-de-cobro). EN: Reads your TikTok Studio export or Zernio analytics against your own
+  aunque no digan «lectura». No es para ver en qué segundo se va la gente (skill donde-se-van). EN: Reads your TikTok Studio export or Zernio analytics against your own
   median. Use when «review my TikTok numbers», «why am I stuck at 200 views».
 license: MIT
 metadata:
@@ -89,7 +88,7 @@ y qué probar, y contestas sin rodeos la pregunta de las 200 vistas.
 ## Qué NO hace
 
 - No lee la curva de retención ni el segundo en que se va la gente: eso es `donde-se-van`.
-- No dice si ya puedes cobrar: eso es `umbral-de-cobro`. No promete vistas.
+- No dice si ya puedes cobrar. No promete vistas.
 - No afirma que la cuenta esté castigada: como mucho, «sospecha» con la regla del script.
 - No cambia la memoria del agente: eso lo propone `evolucionar`.
 - No baja datos de TikTok con robots.

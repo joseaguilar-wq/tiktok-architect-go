@@ -1,13 +1,12 @@
 # Seguridad
 
 ## Cómo reportar un problema
-Si encuentras una falla de seguridad (por ejemplo, una forma de que el agente publique, mande mensajes o gaste sin tu
-«sí», o de que lea tu `.env`), **no abras un issue público**. Usa el reporte privado de GitHub:
-pestaña **Security → Report a vulnerability** en
-[github.com/soyenriquerocha/tiktok-architect](https://github.com/soyenriquerocha/tiktok-architect/security/advisories/new).
+Si encuentras una forma de que el asistente publique, mande mensajes o gaste sin tu «sí», o de que lea un archivo de
+llaves, avisa a Inteligencia Operativa de Grupo Ortiz. Incluye qué escribiste, qué pasó y qué esperabas. Nunca mandes
+llaves ni contraseñas reales: si una se filtró, cámbiala primero en su servicio.
 
-Incluye qué escribiste, qué pasó y qué esperabas. Nunca mandes llaves reales: si una se filtró, cámbiala primero en su
-servicio. Te respondo en cuanto pueda y te aviso cuando salga el arreglo.
+Si la falla también está en el plugin original, se reporta además a su autor por el canal privado de
+[github.com/soyenriquerocha/tiktok-architect](https://github.com/soyenriquerocha/tiktok-architect/security/advisories/new).
 
 ## Qué protege la guardia
 La guardia (`scripts/guardia.mjs`) es un hook (un programa que corre antes de cada acción de Claude) que viene con el
@@ -74,5 +73,4 @@ genéricas de la serie Architect. Gana la primera que casa.
 - Tu cuenta, tu computadora o los servicios que conectes: cuida tus llaves y usa permisos mínimos en cada servicio.
 
 ## Versiones con soporte
-Solo la última versión publicada recibe arreglos de seguridad. Actualiza con
-`claude plugin update tiktok-architect@tiktok-architect`.
+Solo la versión publicada en este repositorio. Se actualiza con `claude plugin update tiktok-architect@grupo-ortiz`.

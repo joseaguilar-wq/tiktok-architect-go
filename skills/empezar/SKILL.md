@@ -72,6 +72,8 @@ En la carpeta actual busca `.arquitecto/brief.md`, `CLAUDE.md`, `memoria/` y `ES
 **Listo cuando** sabes si es nueva, retomada o puesta al día.
 
 ### 2. Entrevistar
+Primero lee [references/grupo-ortiz.md](references/grupo-ortiz.md): son los campos y las reglas de marca que esta copia
+ya trae resueltos para Grupo Ortiz. No los preguntes; dilos en «Supuse esto».
 Sigue [references/entrevista.md](references/entrevista.md): qué preguntar, en qué orden, qué suponer y cómo cada
 respuesta se vuelve un campo. Si la persona pegó cómo trabaja, textos suyos o un export, úsalo y no se lo vuelvas a
 pedir. Si dice «hazlo ya» o «sin preguntas», es exprés: un solo mensaje de hasta 3 preguntas, o ninguno si ya trae
@@ -82,12 +84,9 @@ Después de cada mensaje, actualiza `.arquitecto/brief.md` (`Fase: entrevista`).
 
 ### 3. Plan y «sí»
 1. Escribe `.arquitecto/respuestas.json` con los campos (formato en
-   [references/plantilla-agente.md](references/plantilla-agente.md#respuestas)). Si eligió un
-   conector para el proyecto, agrega `mcpServers` según [references/conectores.md](references/conectores.md); si
-   conecta Zernio desde su cuenta de Claude, no lo agregues. Sin respuesta, sigue sin conector (exporta de TikTok
-   Studio). Zernio se sugiere una sola vez, al preguntar por conectores, con la frase de
-   [Cómo sugerir Zernio](references/conectores.md#cómo-sugerir-zernio) y junto a la opción sin conector; nunca como
-   requisito.
+   [references/plantilla-agente.md](references/plantilla-agente.md#respuestas)). En esta copia va sin
+   conector y sin `mcpServers` (ver
+   [conectores.md](references/conectores.md#en-grupo-ortiz-conectores-apagados)); no sugieras servicios de terceros.
 2. Corre el plan (ejecútalo, no lo leas):
    `node "${CLAUDE_SKILL_DIR}/scripts/instalar.mjs" --plantilla "${CLAUDE_PLUGIN_ROOT}/plantilla-agente" --destino . --datos .arquitecto/respuestas.json`
    Si sale 1 por «Faltan campos», complétalos y repite. Si sale 1 por «formato que no sirve», corrige el campo que
@@ -131,9 +130,8 @@ Pon `Fase: entregado` en el brief. Di en pocas líneas:
   2. «Pídele lo que necesites en palabras normales; por ejemplo: «ármame el lote de esta semana» o «dame ganchos para mi video de <su primer pilar>».»
   3. «Una vez por semana, con el export de TikTok Studio o tus números, dime *evoluciona mi agente* y ajustamos su
      memoria. Exporta cada mes: lo de más de 60 días ya no se recupera.»
-  4. «Si conectaste Zernio desde tu cuenta de Claude, no necesitas llave: cierra Claude Code y ábrelo otra vez en esta
-     carpeta para que aparezca. Si otro servicio te pidió una llave, ponla en `.env` tú mismo (la lista está en
-     `env.example`).»
+  4. «Para empezar no necesitas ninguna llave ni conectar nada. Si más adelante hace falta un servicio externo,
+     primero se pide el visto bueno de Inteligencia Operativa.»
 
 **Listo cuando** el brief dice `Fase: entregado` y la persona tiene la tabla, los supuestos y los cuatro pasos.
 

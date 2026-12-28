@@ -2,7 +2,7 @@
 name: analista-de-numeros
 description: >-
   Lee los números del TikTok de «NOMBRE» que ya calcularon los scripts de las skills (lectura-semanal, donde-se-van,
-  lote-semanal, umbral-de-cobro) y escribe el informe de la semana: qué hacer más, qué dejar, qué probar y qué videos
+  lote-semanal) y escribe el informe de la semana: qué hacer más, qué dejar, qué probar y qué videos
   rehacer. Úsalo para el informe semanal, para leer un export largo o cuando evolucionar necesite la tabla de
   resultados. No publica ni manda nada: entrega borradores con su recibo.
 tools: Read, Grep, Glob, Write

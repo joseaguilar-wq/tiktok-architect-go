@@ -1,15 +1,14 @@
 {
-  "name": "tiktok-architect",
-  "description": "TikTok Architect: el plugin de Claude Code que te entrevista y arma tu agente de TikTok en tu proyecto. Serie Architect de tododeia. / Claude Code plugin that interviews you and builds your TikTok agent in your project.",
+  "name": "grupo-ortiz",
+  "description": "Plugins de Claude revisados para el equipo de Marketing de Grupo Ortiz.",
   "owner": {
-    "name": "Enrique Rocha",
-    "url": "https://www.tododeia.com"
+    "name": "Grupo Ortiz, Inteligencia Operativa"
   },
   "plugins": [
     {
       "name": "tiktok-architect",
       "source": "./",
-      "description": "ES: Tu agente de TikTok en tu proyecto: temas, lote semanal, aperturas, libretos, palabra clave, comentarios y la lectura de tus números con tu voz, todo con tu «sí». EN: Builds your TikTok agent in your project: topics, a weekly batch, hooks, scripts, search keywords, replies and a read of your numbers in your voice, nothing goes out without your yes.",
+      "description": "TikTok Architect, copia de Grupo Ortiz: temas, plan semanal, ganchos, libretos, palabra clave, revisión antes de subir y lectura de números, con reglas de marca y sin conectores de terceros. Obra original de Enrique Rocha (MIT).",
       "category": "productivity"
     }
   ]

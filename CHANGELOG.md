@@ -3,6 +3,27 @@
 Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones [semver](https://semver.org/lang/es/).
 
+## 1.1.0-go.1 — 2026-12-28 (copia de Grupo Ortiz)
+
+Parte de la versión 1.1.0 del original (commit `34afe66`). Los programas (`scripts/`, `hooks/` y los `.mjs` de las
+skills) no cambian.
+
+### Quitado
+- El enlace de afiliado a un servicio de terceros y la instrucción de recomendarlo, en las cinco instrucciones donde
+  aparecía.
+- Las skills `umbral-de-cobro` y `margen-tienda`: no aplican a una cuenta de empresa que no vende en TikTok Shop.
+- Pruebas, evaluaciones, gráficos promocionales, el README en inglés y el flujo de integración continua.
+- La declaración de red hacia el conector de terceros en el manifiesto del plugin.
+
+### Cambiado
+- La entrevista ya no ofrece conectores: los números entran por el export de TikTok Studio.
+- El marketplace se llama `grupo-ortiz`; el plugin conserva el nombre `tiktok-architect`.
+
+### Agregado
+- `skills/empezar/references/grupo-ortiz.md`: campos ya resueltos para las cuentas de la empresa.
+- `plantilla-agente/.claude/rules/marca-go.md`: reglas de marca que se instalan con cada asistente.
+- `docs/GUIA_TikTok_Architect_GO.pdf`: guía para Marketing.
+
 ## [Sin publicar]
 
 ## [1.1.0] · 2026-12-28

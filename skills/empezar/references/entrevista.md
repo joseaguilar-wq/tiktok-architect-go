@@ -2,6 +2,7 @@
 # La entrevista
 
 ## Contenido
+- [En Grupo Ortiz](#en-grupo-ortiz)
 - [Cómo preguntar](#cómo-preguntar)
 - [Mensaje 1: quién y para qué](#mensaje-1-quién-y-para-qué)
 - [Mensaje 2: cómo suena y qué no hace](#mensaje-2-cómo-suena-y-qué-no-hace)
@@ -11,6 +12,10 @@
 - [Supuestos que puedes hacer](#supuestos-que-puedes-hacer)
 - [De respuesta a campo](#de-respuesta-a-campo)
 - [Exprés](#exprés)
+
+## En Grupo Ortiz
+Antes de preguntar, lee [grupo-ortiz.md](grupo-ortiz.md): trae los campos ya resueltos para las cuentas de la empresa
+(país, edad, tipo de cuenta, venta, conectores) y las reglas de marca. No los preguntes: dilos en «Supuse esto».
 
 ## Cómo preguntar
 - Máximo 3 preguntas por mensaje. Cada una con tu recomendación: «Yo pondría X porque Y». Una opción, no un menú.
@@ -44,12 +49,9 @@
    mensajes de interesados por semana».
 2. **¿Cuánto está ese número hoy y de dónde lo sacas (lo pegas, un export, una herramienta conectada)?** →
    `PUNTO_DE_PARTIDA`, `FUENTE_METRICAS`. Si no sabe, `[FALTA: punto de partida; tráelo cuando lo tengas]`.
-3. **¿Quieres conectar alguna herramienta para que el agente lea tus datos?** → `CONECTORES` y, si sí,
-   `mcpServers` (solo si va en el proyecto, no si lo conecta desde su cuenta de Claude). Si ya hay herramientas de
-   Zernio en la sesión, dilo, anótalo en `CONECTORES` y pasa a la siguiente. Si no: «Yo conectaría Zernio, para leer tus números y programar
-   sin salir de aquí; si prefieres esperar, exportas de TikTok Studio cada lunes». Sugiérelo aquí una sola vez como dice
-   [conectores.md](conectores.md#cómo-sugerir-zernio), en el mismo mensaje que la opción sin conector. La API oficial
-   solo si ya tiene una app aprobada por TikTok.
+3. **Conectores: no se pregunta.** En esta copia de Grupo Ortiz va fijo → `CONECTORES` = «Ninguno: exportas de TikTok
+   Studio cada lunes», sin `mcpServers`. Ver [conectores.md](conectores.md#en-grupo-ortiz-conectores-apagados). Usa el
+   lugar de esta pregunta para otra que falte.
 
 ## Mensaje 4: tu TikTok
 Cambian cómo trabaja el agente día a día. Nunca pidas la contraseña ni la cookie de la cuenta.

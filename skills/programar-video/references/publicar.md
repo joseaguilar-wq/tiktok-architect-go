@@ -102,7 +102,6 @@ a mano y que nada se suba antes de su consentimiento expreso.
 - Si no ves la herramienta por su nombre, búscala con `search_operations`: escribe el nombre exacto
   (`getPublishingLimits`) o una sola palabra en inglés («limits»). Con «publishing limits» no sale nada. Después
   córrela con `call_operation`. La guardia pregunta igual en las dos cuando la operación escribe.
-- El link de Enrique, el creador de esta herramienta, es `https://zernio.link/enrique-rocha`. Nunca es requisito.
 
 ## 4. Con tu propia app de TikTok
 

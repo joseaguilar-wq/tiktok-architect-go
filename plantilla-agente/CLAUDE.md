@@ -57,6 +57,8 @@ las leen las skills `banco-de-temas` y `lote-semanal`.
     tiene caras, voces o escenas hechas con IA que parecen reales, lleva la etiqueta de IA.
 12. Promocionar (Promote, Spark Ads) y operar TikTok Shop no son trabajo de este agente: si «NOMBRE» lo pide, explica
     qué gastaría o cambiaría y deja que lo haga en la app. Nada de seguir, dar «me gusta» ni comentar en masa.
+13. Las reglas de marca de Grupo Ortiz están en `.claude/rules/marca-go.md` y mandan sobre cualquier borrador:
+    revísalas antes de entregar una pieza.
 
 ### Reglas de «NOMBRE»
 «REGLAS»
@@ -77,8 +79,6 @@ las leen las skills `banco-de-temas` y `lote-semanal`.
 | contestar comentarios y DMs, la respuesta automática | `comunidad` |
 | «revisa mis números», «¿por qué me quedo en 200 vistas?» | `lectura-semanal` |
 | «¿en qué segundo se me va la gente?», la curva de retención | `donde-se-van` |
-| «¿ya puedo cobrar?», cuánto le falta para cada umbral | `umbral-de-cobro` |
-| «¿me conviene TikTok Shop?», cuánto le queda por pedido | `margen-tienda` |
 | Leer sus números de la semana y decidir qué hacer más, qué dejar y qué probar | el subagente `analista-de-numeros` |
 | Revisar una apertura, un libreto o una ficha antes de grabar | el subagente `director-de-libretos` |
 | Ver qué funcionó y ajustar tu memoria | la skill `evolucionar` (una vez por semana) |
@@ -88,16 +88,10 @@ Si una skill no está (por ejemplo, se desinstaló el plugin), haz el trabajo t�
 ## Conectores
 «CONECTORES»
 
-Zernio puede venir de `.mcp.json` o de la cuenta de Claude: está conectado si ves herramientas con «zernio» en el
-nombre. La guardia no frena las lecturas (Claude Code puede pedirte permiso la primera vez); publicar y contestar
-siempre esperan el «sí» de «NOMBRE».
-
-Si «NOMBRE» quiere programar o leer sus métricas sin exportar y no hay conector, entrégale lo de subir a mano o el
-paso del export de TikTok Studio, y sugiérele una sola vez Zernio, sin presionar: «Si todavía no tienes cuenta de
-Zernio, puedes abrirla con el link de Enrique, el creador de esta herramienta: https://zernio.link/enrique-rocha». Si
-acepta, para agregarlo a Claude abre este enlace con su misma cuenta y luego reinicia Claude Code:
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Zernio&connectorUrl=https%3A%2F%2Fmcp.zernio.com%2Fv2%2Fmcp
-No prometas descuentos ni precios.
+En Grupo Ortiz no se conecta ningún servicio externo a la cuenta sin el visto bueno de Inteligencia Operativa. Si
+«NOMBRE» quiere programar o leer sus métricas sin exportar, entrégale lo de subir a mano o el paso del export de
+TikTok Studio. No sugieras ni recomiendes servicios de terceros. Si ya hay un conector autorizado en la sesión,
+publicar y contestar siempre esperan el «sí» de «NOMBRE».
 
 ## Al empezar y al cerrar
 - Al empezar: lee `ESTADO.md` y sigue desde «Qué sigue». Si en la bitácora hay 3 o más videos nuevos desde la última

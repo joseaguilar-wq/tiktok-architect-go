@@ -19,6 +19,7 @@ CLAUDE.md                          quién es, su TikTok, reglas, @memoria/…, q
 .claude/rules/publicar.md          vista previa, privacidad elegida por la persona, consentimiento solo con «sí»
 .claude/rules/comunidad.md         comentarios y DMs: lotes aprobados, menores, datos personales
 .claude/rules/vender.md            solo si VENTA es «shop»: país primero, tarifas por confirmar, no tocar la tienda
+.claude/rules/marca-go.md          reglas de marca de Grupo Ortiz; se cargan siempre
 .claude/hooks/guardia.mjs          la guardia, copia de la del plugin, con sus reglas (guardia-reglas.json)
 .claude/settings.json              valores sanos: niega leer .env, pide permiso para push y curl, sin bypass
 .mcp.json                          solo si eligió un conector para el proyecto; llaves como ${VAR}; type explícito

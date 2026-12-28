@@ -7,3 +7,5 @@ node_modules/
 evals/results/
 # Sistema
 .DS_Store
+# Fuente de la guía (plantilla interna)
+docs/_fuente/
