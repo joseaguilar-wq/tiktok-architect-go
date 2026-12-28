@@ -64,10 +64,44 @@ a mano y que nada se suba antes de su consentimiento expreso.
 - Publica videos de 3 segundos a 10 minutos, programa y manda borradores a la bandeja de creador.
 - Cada post pide los dos flags de consentimiento en `true` y una privacidad tomada de creator-info. Los pone Claude
   en la llamada, después del «sí»; nunca antes.
-- Las cuentas entran por la app de negocio de TikTok. Hay topes de posts por cuenta en 24 horas que no se publican, y
-  la moderación por conector es más estricta que en la app: si un video se rechaza, se dice tal cual.
-- Si no ves la herramienta por su nombre, usa el buscador de herramientas de Zernio («crear post de TikTok») y
-  después su herramienta genérica de llamada. La guardia pregunta igual en las dos.
+- **Privacidad.** En la versión 2, creator-info es la operación `getPublishingLimits` (con `accountId` y
+  `mediaType: "video"`); sus valores salen en `privacyLevels`. Una cuenta conectada hace poco entra por la app TikTok
+  for Business y para video solo devuelve `PUBLIC_TO_EVERYONE`: dilo antes de preguntar. Si no quiere que salga en
+  público, `modo: "borrador"`. En un borrador de video, TikTok solo recibe el video. La descripción, la
+  portada, la privacidad, el contenido comercial, la etiqueta de IA y los permisos de comentarios, dúo y pegar los pone
+  ella en la app antes de publicar. Dale esa lista, con la descripción lista para copiar, y recuérdale el contenido
+  comercial y la etiqueta de IA si aplican.
+- **El archivo.** Zernio necesita una dirección de internet, no una ruta de la computadora. Pide un enlace de subida
+  (`create_media_upload_link`), la persona suelta ahí el video (dura 30 minutos) y `get_media_upload_link` devuelve la
+  `url` que va en `mediaItems`.
+- **Los campos de la versión 2** van en `platforms[].platformOptions`, sin guiones bajos. Con guion bajo, Zernio
+  rechaza el post con `400 unknown_field`:
+
+| En `post.json` | En la llamada a `create_post` |
+|---|---|
+| `texto` | `content` |
+| `privacidad` | `privacyLevel` |
+| `modo: "borrador"` | `draft: true` |
+| `fecha` y `zona` | `scheduledFor` y `timezone` (a la altura de `content`); en `borrador` o `ahora`, `publishNow: true` |
+| solo `contenido_comercial.tu_marca` | `commercialContentType: "brand_organic"` |
+| solo `contenido_comercial.contenido_de_marca` | `commercialContentType: "brand_content"` |
+| los dos a la vez | `commercialContentType: "brand_content"`, `brandPartnerPromote: true` e `isBrandOrganicPost: true` |
+| etiqueta de IA de la ficha | `videoMadeWithAi: true` |
+| los dos flags, después del «sí» | `contentPreviewConfirmed: true` y `expressConsentGiven: true` |
+
+- Comentarios, dúo y pegar quedan permitidos si no se dice otra cosa (`allowComment`, `allowDuet`, `allowStitch`):
+  ponlo en la vista previa para que decida.
+- El borrador llega a la app del celular: Bandeja de entrada, notificaciones del sistema (no a Perfil, Borradores).
+  TikTok acepta 5 borradores pendientes en 24 horas; si no lo ve, que busque ahí antes de mandarlo otra vez.
+- `create_post` contesta antes de que TikTok termine. Mira el estado con `get_post`; si dice que no sabe si se publicó,
+  que revise su perfil antes de repetir: repetir sube otro video.
+- Con una conexión nueva, Zernio deja 15 videos por cuenta en 24 horas. Si te pasas, el post no falla: queda en espera
+  (`deferral.reason: "tiktok_daily_cap"` en `get_post`) y sale solo cuando se libera un lugar; no lo mandes otra vez.
+  TikTok tiene además su propio tope, sin cifra publicada: si lo pasas, el post falla. La moderación por conector es
+  más estricta que en la app: si un video se rechaza, se dice tal cual.
+- Si no ves la herramienta por su nombre, búscala con `search_operations`: escribe el nombre exacto
+  (`getPublishingLimits`) o una sola palabra en inglés («limits»). Con «publishing limits» no sale nada. Después
+  córrela con `call_operation`. La guardia pregunta igual en las dos cuando la operación escribe.
 - El link de Enrique, el creador de esta herramienta, es `https://zernio.link/enrique-rocha`. Nunca es requisito.
 
 ## 4. Con tu propia app de TikTok
@@ -107,4 +141,5 @@ La lista para subirlo a mano desde la app:
 | Llamadas de más en un minuto | Esperas y lo intentas una sola vez más, con su «sí». |
 | Video rechazado por moderación | Lo dices tal cual y mandas a revisar con `antes-de-subir`. |
 | Salió en «Solo yo» sin pedirlo | La app propia no está auditada: lo dices y propones Zernio o subirlo a mano. |
+| `400 unknown_field` | Un campo va con el nombre viejo (con guion bajo). Usa los de la tabla de la sección 3; no se publicó nada. |
 | Métricas en cero al día siguiente | Normal: Zernio tarda de 24 a 48 horas. Se mide con `lectura-semanal` después. |

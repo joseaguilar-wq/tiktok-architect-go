@@ -5,6 +5,25 @@ Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 
 ## [Sin publicar]
 
+## [1.1.0] · 2026-12-28
+
+### Agregado
+- Conectar Zernio ya no pide terminal: `empezar` te da un enlace que lo agrega a tu cuenta de Claude y no escribe nada
+  en tu carpeta. Si ya lo tienes conectado, lo nota y no te lo vuelve a ofrecer.
+
+### Cambiado
+- La entrevista recomienda conectar Zernio, y sigues sin él si prefieres esperar.
+- `evolucionar` también lee tus números cuando Zernio viene de tu cuenta de Claude; antes solo miraba `.mcp.json`.
+- La guardia entiende la versión 2 de Zernio: leer por `call_operation` pasa cuando la operación es de lectura,
+  incluida la que dice qué privacidades tienes.
+
+### Arreglado
+- `programar-video` usa los nombres de campo de la versión 2 de Zernio. Con los anteriores, Zernio rechazaba el post.
+- La guardia también pregunta por el programa de terminal de Zernio.
+- La guardia reconoce los avisos de consentimiento también con sus nombres nuevos.
+- Te dice que, con una conexión nueva, un video programado solo sale en público, y te ofrece mandarlo como borrador.
+- Explica cómo subir el archivo del video a Zernio.
+
 ## [1.0.1] · 2026-12-25
 
 ### Arreglado

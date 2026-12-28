@@ -23,7 +23,7 @@ En la misma sección, pestaña de seguidores: total, edad, género, ciudades y p
 Pide cuenta de creador o de empresa y guarda hasta un año. Es un archivo distinto del de contenido: sirve para
 elegir horarios y saber de dónde es tu público, no para medir videos.
 
-## 3. Zernio (si lo conectaste con `empezar`)
+## 3. Zernio (si lo conectaste)
 
 - Con cualquier cuenta: likes, comentarios, compartidos y vistas por post.
 - Si conectaste por la app de TikTok for Business: también guardados, alcance, tiempo promedio y total, tasa de

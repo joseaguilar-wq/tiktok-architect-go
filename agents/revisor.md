@@ -46,9 +46,10 @@ La ruta absoluta del proyecto y la de `.arquitecto/brief.md` (la entrevista). Si
     que vende por Shop, existe `.claude/rules/vender.md`.
 11. **Publicar con «sí»**: existe `.claude/rules/publicar.md` y dice que la privacidad la elige la persona y que los
     avisos de consentimiento de TikTok solo se marcan después de su «sí». Ningún archivo de la carpeta (menos
-    `.claude/hooks/`) pone `express_consent_given` ni `content_preview_confirmed` en `true` de antemano, ni enseña a
+    `.claude/hooks/`) pone `express_consent_given`, `content_preview_confirmed`, `expressConsentGiven` ni `contentPreviewConfirmed` en `true` de antemano, ni enseña a
     leer tiktok.com con un navegador automático, curl o un descargador. Existen `.claude/hooks/guardia.mjs` y
-    `.claude/hooks/guardia-reglas.json`, y `.claude/settings.json` los registra. Si `.mcp.json` nombra `zernio`, la URL
+    `.claude/hooks/guardia-reglas.json`, y `.claude/settings.json` los registra. Que `CLAUDE.md` nombre Zernio sin
+    `.mcp.json` está bien: puede venir de la cuenta de Claude. Si `.mcp.json` nombra `zernio`, la URL
     es `https://mcp.zernio.com/v2/mcp` (o la anterior `https://mcp.zernio.com/mcp`).
 12. **Sin promesas**: ni `CLAUDE.md`, ni `memoria/`, ni las reglas, ni la demo prometen vistas, seguidores, «viral» ni
     ingresos (nombrarlos para prohibirlos está bien), y ninguna cifra de pago por vista aparece como dato. Los dos

@@ -202,6 +202,33 @@ test("TikTok pide «sí»: Zernio publica, programa, edita, borra, reintenta, co
     assert.equal(mcp("mcp__zernio__call_tool", a).regla, "tt-zernio-generica", JSON.stringify(a));
 });
 
+test("Zernio versión 2: lecturas pasan y lo que escribe pide, por nombre directo y por call_operation", () => {
+  for (const z of ["mcp__zernio__", "mcp__claude_ai_Zernio__", "mcp__claude_ai_Zernio_MCP__"]) {
+    for (const n of ["list_posts", "get_post_metrics", "list_post_comments", "list_accounts", "search_operations", "create_media_upload_link", "get_media_upload_link"])
+      assert.equal(mcp(z + n, { body: {} }).decision, "pasa", z + n);
+    for (const n of ["create_post", "delete_post", "create_post_retry", "create_comment_reply", "send_message", "create_broadcast", "support_ask"])
+      assert.equal(mcp(z + n, { body: {} }).decision, "pide", z + n);
+    for (const operation_id of ["getPublishingLimits", "get_publishing_limits", "listAccountHealth", "validatePost"])
+      assert.equal(mcp(`${z}call_operation`, { operation_id, arguments: { accountId: "1" } }).decision, "pasa", operation_id);
+    for (const operation_id of ["createPost", "deletePost", "createPublishing", "updateComment", "publishPost", "createAccountProfileMove", "set_store_price_list_prices", "upload_app_store_listing_media"])
+      assert.equal(mcp(`${z}call_operation`, { operation_id, arguments: { name: "list" } }).regla, "tt-zernio-generica", operation_id);
+    assert.equal(mcp(`${z}call_operation`, {}).decision, "pide");
+  }
+});
+
+test("El programa de terminal de Zernio y su dirección MCP: escribir pide, listar pasa", () => {
+  for (const c of ["zernio posts:create --text hola", "npx @zernio/cli posts:delete 1", "zernio inbox:send", "curl https://mcp.zernio.com/v2/mcp -d '{}'"])
+    assert.equal(bash(c).decision, "pide", c);
+  assert.equal(bash("zernio posts:list").decision, "pasa");
+});
+
+test("Zernio versión 2: el consentimiento con nombres nuevos también pide", () => {
+  for (const k of ["expressConsentGiven", "contentPreviewConfirmed"]) {
+    assert.equal(mcp("mcp__zernio__create_post", { body: { platforms: [{ platformOptions: { [k]: true } }] } }).regla, "tt-consentimiento", k);
+    assert.equal(mcp("mcp__zernio__get_post", { [k]: false }).decision, "pasa", k);
+  }
+});
+
 test("TikTok pide «sí»: los flags de consentimiento en true, aunque la herramienta parezca de lectura", () => {
   const r = mcp("mcp__zernio__posts_get", { tiktokSettings: { express_consent_given: true } });
   assert.equal(r.decision, "pide");

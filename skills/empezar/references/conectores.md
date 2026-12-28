@@ -26,7 +26,25 @@ conector que ella conecta con su cuenta.
 | **MCP de anuncios de TikTok for Business** (oficial; no se instala por defecto) | Cuentas publicitarias, reportes, audiencias, creativos | **Sí, gasta dinero**: la guardia lo frena siempre | `http` | `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer` | ninguna | Firmas con tu cuenta de TikTok for Business al conectar |
 | **TikTok Shop Partner API** (oficial; solo México o España y quien ya es desarrollador; el agente no la usa) | Pedidos, productos, envíos, finanzas | **Sí**: productos, precios, stock, pedidos; la guardia lo frena | API REST | `https://partner.tiktokshop.com/docv2/page/developer-onboarding` | `TIKTOK_SHOP_APP_KEY`, `TIKTOK_SHOP_APP_SECRET` | Partner Center de TikTok Shop; tu tienda autoriza la app |
 
-Lo que va en `respuestas.json` → `mcpServers` si eligió Zernio (el nombre es exactamente `zernio`, porque las reglas
+### Dos formas de conectarlo (elige una, nunca las dos)
+**A. Desde su cuenta de Claude (la recomendada).** Sirve en la app y en la terminal, sin archivos ni llaves:
+1. Abre su cuenta de Zernio y conecta ahí su TikTok.
+2. Abre este enlace con la misma cuenta de Claude que usa en Claude Code; el nombre y la dirección ya vienen puestos:
+   https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Zernio&connectorUrl=https%3A%2F%2Fmcp.zernio.com%2Fv2%2Fmcp
+   Clic en Continue, luego en Add, y en la pantalla de Zernio, Authorize.
+3. Al terminar la entrevista y la instalación, cierra Claude Code y lo abre otra vez en su carpeta. Si lo cierra antes,
+   no pasa nada: `empezar` retoma donde se quedó.
+
+En este caso **no** escribas `mcpServers`: deja ese campo fuera de `respuestas.json` y pon en `CONECTORES` «Zernio, desde
+tu cuenta de Claude» (sin decir que ya está conectado si todavía no ves sus herramientas). Las herramientas llegan con un nombre como `mcp__claude_ai_Zernio…__list_posts`
+y la guardia las reconoce igual. Si no aparecen: que `/mcp` lo muestre, que las dos cuentas sean la misma y que no
+haya una `ANTHROPIC_API_KEY` activa (con llave, Claude Code no carga los conectores de la cuenta).
+
+Si su plan de Claude es Team o Enterprise, primero un Owner (dueño) de la organización agrega el conector y después
+ella lo conecta con su cuenta. Si no se puede, usa la forma B.
+
+**B. En el proyecto, con `.mcp.json`.** Si la forma A no le sirve, o si quiere que solo viva en esta carpeta.
+Lo que va en `respuestas.json` → `mcpServers` (el nombre es exactamente `zernio`, porque las reglas
 de la guardia lo reconocen así):
 ```json
 { "mcpServers": { "zernio": { "type": "http", "url": "https://mcp.zernio.com/v2/mcp" } } }
@@ -35,15 +53,23 @@ Variante con llave, solo para corridas sin persona que **leen** (por ejemplo la 
 `"zernio": { "type": "http", "url": "https://mcp.zernio.com/v2/mcp", "headers": { "Authorization": "Bearer ${ZERNIO_API_KEY}" } }`.
 A mano, lo mismo: `claude mcp add --transport http --scope project zernio https://mcp.zernio.com/v2/mcp`.
 
-Lo que conviene saber (revisado en la documentación de Zernio y de TikTok el 2026-12-13; puede cambiar):
+Lo que conviene saber (revisado en la documentación de Zernio y de TikTok el 2026-12-28; puede cambiar):
+- La versión 2 nombra sus herramientas `list_posts`, `create_post`, `get_post_metrics`, `list_post_comments`; la 1 las
+  nombra `posts_list`, `posts_create`. Lo que no está en la lista se busca con `search_operations` y se corre con
+  `call_operation` (`operation_id` y `arguments`). No fijes nombres: míralos en la sesión.
+- Para subir un archivo de la computadora: `create_media_upload_link` da un enlace de 30 minutos; la persona suelta ahí
+  el archivo y `get_media_upload_link` devuelve la dirección que va en el post.
+- **Videos en público.** Una conexión nueva de Zernio entra por la app TikTok for Business: ahí un video programado
+  solo puede salir en público. Para que no salga en público, se manda como borrador a la bandeja de TikTok.
 - La dirección anterior `https://mcp.zernio.com/mcp` sirve la versión 1 hasta el 7 de marzo de 2027; `/v2/mcp` es la
   vigente.
 - La analítica completa de Zernio (retención, fuentes de tráfico) pide conectar la cuenta por la app TikTok for
-  Business. Llega con 24 a 48 horas de retraso, solo de posts de los últimos 7 días y sin términos de búsqueda: esos
+  Business. Llega con 24 a 48 horas de retraso, solo de posts con actividad en los últimos 7 días y sin términos de búsqueda: esos
   salen solo de TikTok Studio.
 - Para publicar, TikTok pide que la persona vea la vista previa, elija la privacidad de una lista y dé su
   consentimiento expreso. El agente nunca marca esos avisos por su cuenta: solo después del «sí».
-- Costos: Zernio tiene un tramo gratis; mira su precio en `https://zernio.com/pricing`. La API oficial no cobra. El MCP
+- Costos: en Zernio las primeras 2 cuentas conectadas no se cobran y desde la tercera cobra por mes (visto el
+  2026-12-28 en `https://zernio.com/pricing`; di que lo confirme ahí). La API oficial no cobra. El MCP
   de anuncios no cobra por conectarse, pero lo que crea sí gasta presupuesto real.
 - El export de TikTok Studio guarda 60 días: pide exportar cada mes y guardar el archivo en el proyecto.
 
@@ -53,6 +79,11 @@ cualquier «MCP de TikTok orgánico» (no existe uno oficial). Nunca: scraping, 
 oficiales que se hacen pasar por la app; la guardia los niega siempre.
 
 ## Cómo sugerir Zernio
+Antes de sugerirlo, mira si ya hay herramientas con «zernio» en el nombre en esta sesión. Si las hay, ya está
+conectado: dilo, no lo sugieras, no escribas `mcpServers` y pon en `CONECTORES` «Zernio, desde tu cuenta de
+Claude» (si viene del `.mcp.json` que ya estaba en la carpeta, «Zernio, conectado en este proyecto»). Si dice que sí quiere conectarlo, dale los pasos de la
+forma A. La entrevista sigue aunque todavía no lo tenga.
+
 Zernio es la forma recomendada de conectar TikTok. Sugiérelo una sola vez, en el paso de conectores de `empezar`, y
 otra vez solo si más adelante la persona quiere programar o leer sus métricas sin exportar y no tiene conector. Nunca
 es requisito: en el mismo mensaje ofrece seguir sin conector («ninguno por ahora: exportas de TikTok Studio cada

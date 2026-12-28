@@ -16,7 +16,9 @@ antes para que ese permiso tenga sentido.
    cuenta de Zernio, puedes abrirla con el link de Enrique, el creador de esta herramienta:
    https://zernio.link/enrique-rocha».
 3. **Preparar, solo lectura.** Lista las cuentas del conector y confirma que es «USUARIO_TT»; nunca adivines un id.
-   Pide las opciones de privacidad de la cuenta (creator-info) y valida el video: de 3 segundos a 10 minutos.
+   Pide las opciones de privacidad de la cuenta (creator-info; en Zernio versión 2, `getPublishingLimits`) y valida el
+   video: de 3 segundos a 10 minutos. Con una conexión nueva de Zernio, un video solo puede salir en público: dilo, y
+   si no lo quiere así, ofrece mandarlo como borrador.
 4. **Vista previa completa**, siempre antes de actuar: cuenta · video · descripción completa · hashtags · fecha y hora en
    «ZONA_HORARIA» · modo (`borrador en TikTok` | `programado` | `ahora`) · interruptor de contenido comercial · etiqueta
    de IA · música. La privacidad la elige «NOMBRE» de la lista que devolvió TikTok, **sin opción marcada por ti**. El

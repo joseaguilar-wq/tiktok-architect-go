@@ -118,7 +118,7 @@ CLAUDE.md                                quién eres, qué hace tu agente, sus r
 .claude/rules/vender.md                  solo si vendes en TikTok Shop: tu país primero y tarifas por confirmar
 .claude/hooks/                           la guardia, que viaja con tu agente aunque no esté el plugin
 .claude/settings.json                    permisos sanos: nada de saltarse permisos, .env bloqueado
-.mcp.json                                solo si conectas herramientas; tus llaves quedan en .env
+.mcp.json                                solo si conectas una herramienta en esta carpeta; tus llaves quedan en .env
 memoria/                                 voz, marca, metas, bitácora, aprendizajes, temas y lotes
 trabajo/                                 cada entrega en su carpeta con fecha, con su recibo.md
 ESTADO.md                                qué se hizo, qué sigue y qué se decidió
@@ -185,8 +185,11 @@ lea tus números solo, puedes conectar una herramienta:
 | Conector | Para qué | Llave |
 |---|---|---|
 | Export de TikTok Studio | Tus números por video de los últimos 60 días y tus seguidores; es la ruta para empezar | Ninguna: lo bajas tú en la web |
-| [Zernio](https://zernio.com) | Leer estadísticas (la retención, con conexión Business), comentarios y mensajes; programar y contestar con tu «sí» | Ninguna: firmas con tu cuenta. Opcional: `ZERNIO_API_KEY` |
+| [Zernio](https://zernio.com) | Leer estadísticas (la retención, con conexión Business), comentarios y mensajes; programar y contestar con tu «sí» | Ninguna: lo agregas a tu cuenta de Claude y firmas. Opcional: `ZERNIO_API_KEY` |
 | API oficial de TikTok | Solo si ya tienes una app aprobada por TikTok: sin esa auditoría, todo lo que publiques sale privado | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_ACCESS_TOKEN` |
+
+Para conectar Zernio: abre tu cuenta ahí, conecta tu TikTok, [agrégalo a Claude con este enlace](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Zernio&connectorUrl=https%3A%2F%2Fmcp.zernio.com%2Fv2%2Fmcp)
+y reinicia Claude Code. Un video programado sale en público; si quieres revisarlo antes, pídelo como borrador.
 
 El conector oficial de anuncios de TikTok no se instala: promocionar gasta dinero y, si lo conectas tú, la guardia
 te pregunta antes de cada cambio. `env.example` dice de dónde sale cada llave. Cópialo como `.env` y llénalo tú.

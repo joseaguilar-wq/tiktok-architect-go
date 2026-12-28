@@ -7,20 +7,20 @@
     {
       "id": "tt-consentimiento",
       "tipo": "mcp",
-      "patron": "^mcp__\\S+\\s[\\s\\S]*\"(?:express_consent_given|content_preview_confirmed)\"\\s*:\\s*true",
+      "patron": "^mcp__\\S+\\s[\\s\\S]*\"(?:express_?consent_?given|content_?preview_?confirmed)\"\\s*:\\s*true",
       "motivo": "Esto le confirma a TikTok que viste la vista previa y que das tu consentimiento expreso para publicar. Solo tú puedes decir que sí: revisa video, texto, privacidad, música y si es contenido de marca."
     },
     {
       "id": "tt-zernio-escribe",
       "tipo": "mcp",
-      "patron": "^mcp__(?:\\S*?[_-])?zernio(?:[_-]\\S*?)?__(?!(?:(?:list|get|search|validate|show|describe|count)_\\S*|(?:accounts|profiles|posts|comments|messages|mentions|analytics|media|docs|webhooks)_(?:list|get|search|check|validate)\\S*|media_generate_upload_link|search_tools|call_tool|call_operation|zernio_overview|zernio_open_app|auth_\\S*|authenticate|complete_authentication)\\s)\\S+\\s",
+      "patron": "^mcp__(?:\\S*?[_-])?zernio(?:[_-]\\S*?)?__(?!(?:(?:list|get|search|validate|show|describe|count)_\\S*|(?:accounts|profiles|posts|comments|messages|mentions|analytics|media|docs|webhooks)_(?:list|get|search|check|validate)\\S*|media_generate_upload_link|create_media_upload_link|search_tools|call_tool|call_operation|zernio_overview|zernio_open_app|auth_\\S*|authenticate|complete_authentication)\\s)\\S+\\s",
       "motivo": "Esta herramienta de Zernio hace algo en tu nombre en TikTok: publica, programa, edita, despublica, reintenta o borra un post, contesta un comentario (es público) o un mensaje privado, cambia tu perfil o usa un servicio de pago. Revisa el borrador antes de aprobar."
     },
     {
       "id": "tt-zernio-generica",
       "tipo": "mcp",
-      "patron": "^mcp__(?:\\S*?[_-])?zernio(?:[_-]\\S*?)?__call_(?:tool|operation)\\s(?:(?![\\s\\S]*\"(?:name|tool|tool_name|operation_id)\"\\s*:\\s*\")|[\\s\\S]*\"(?:name|tool|tool_name|operation_id)\"\\s*:\\s*\"(?!(?![^\"]*(?:create|update|edit|delete|remove|unpublish|send|publish|reply|retry|cancel|activate|boost|pay|purchase))(?:[a-z]+_){0,3}(?:list|get|search|validate|check|show)[^\"]*\")[^\"]*\")",
-      "motivo": "La puerta genérica de Zernio (call_tool) va a ejecutar algo que puede publicar, mandar un mensaje o gastar en anuncios: con el nombre solo no se sabe. Mira qué operación lleva antes de aprobar."
+      "patron": "^mcp__(?:\\S*?[_-])?zernio(?:[_-]\\S*?)?__call_(?:tool|operation)\\s(?:(?![\\s\\S]*\"(?:name|tool|tool_name|operation_id)\"\\s*:\\s*\")|[\\s\\S]*\"(?:name|tool|tool_name|operation_id)\"\\s*:\\s*\"(?!(?!(?:add|set|upload)_|[^\"]*(?:create|update|edit|delete|remove|unpublish|send|publish(?!ing_?limits)|reply|retry|cancel|activate|boost|pay|purchase))(?:[a-z]+_){0,3}(?:list|get|search|validate|check|show)[^\"]*\")[^\"]*\")",
+      "motivo": "La puerta genérica de Zernio (call_tool o call_operation) va a ejecutar algo que puede publicar, mandar un mensaje o gastar en anuncios: con el nombre solo no se sabe. Mira qué operación lleva antes de aprobar."
     },
     {
       "id": "tt-anuncios-mcp",
@@ -37,7 +37,7 @@
     {
       "id": "tt-api-por-mcp",
       "tipo": "mcp",
-      "patron": "^mcp__\\S+\\s(?=[\\s\\S]*(?:open\\.tiktokapis\\.com\\/v2\\/post\\/publish\\/(?!creator_info|status)|business-api\\.tiktok\\.com\\/open_api|open-api\\.tiktok(?:global)?shop\\.com|zernio\\.com\\/api|api\\.zernio\\.com))(?![\\s\\S]*\"(?:method|http_method|verb)\"\\s*:\\s*\"GET\")",
+      "patron": "^mcp__\\S+\\s(?=[\\s\\S]*(?:open\\.tiktokapis\\.com\\/v2\\/post\\/publish\\/(?!creator_info|status)|business-api\\.tiktok\\.com\\/open_api|open-api\\.tiktok(?:global)?shop\\.com|zernio\\.com\\/api|(?:api|mcp)\\.zernio\\.com))(?![\\s\\S]*\"(?:method|http_method|verb)\"\\s*:\\s*\"GET\")",
       "motivo": "Esta herramienta (por ejemplo un proxy de Composio) llama directo a la API de publicación, de anuncios o de TikTok Shop, o a la de Zernio, y no dice que sea solo lectura (GET): puede publicar, gastar o tocar tu tienda."
     },
     {
@@ -61,7 +61,7 @@
     {
       "id": "tt-zernio-rest",
       "tipo": "bash",
-      "patron": "(?=[\\s\\S]*(?:zernio\\.com\\/api|api\\.zernio\\.com))(?=[\\s\\S]*(?:\\s-X\\s*['\"]?(?:POST|PUT|DELETE|PATCH)\\b|--request[\\s=]+['\"]?(?:POST|PUT|DELETE|PATCH)\\b|\\s-d\\b|\\s--data|\\s-F\\b|\\s--form|\\s--json\\b|method['\"]?\\s*[:=]\\s*['\"](?:POST|PUT|DELETE|PATCH)|\\.(?:post|put|delete|patch)\\(|[?&]method=(?:POST|PUT|DELETE|PATCH)\\b|method-override|\\s-T\\b|--upload-file))",
+      "patron": "(?=[\\s\\S]*(?:zernio\\.com\\/api|(?:api|mcp)\\.zernio\\.com))(?=[\\s\\S]*(?:\\s-X\\s*['\"]?(?:POST|PUT|DELETE|PATCH)\\b|--request[\\s=]+['\"]?(?:POST|PUT|DELETE|PATCH)\\b|\\s-d\\b|\\s--data|\\s-F\\b|\\s--form|\\s--json\\b|method['\"]?\\s*[:=]\\s*['\"](?:POST|PUT|DELETE|PATCH)|\\.(?:post|put|delete|patch)\\(|[?&]method=(?:POST|PUT|DELETE|PATCH)\\b|method-override|\\s-T\\b|--upload-file))",
       "motivo": "Esta llamada directa a la API de Zernio manda datos (POST, PUT, DELETE o un archivo): puede publicar, programar, borrar o contestar en tu nombre."
     },
     {
@@ -123,7 +123,8 @@
       "tipo": "mcp",
       "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)_)\\S*?(?:(?<=__)|_)(?:posts_create|publish|send|reply|forward|messages_send|create_campaign|create_ad|activate|boost|cross_post|order|purchase|pay|charge|transfer|submit|enviar|publicar|pagar|comprar)(?=[_\\s])",
       "motivo": "Esta herramienta publica, manda o reenvía un mensaje, crea o activa una campaña o un anuncio (gasta dinero), paga, hace un pedido o envía algo en tu nombre."
-    }
+    },
+    {"id": "zernio-cli-escribe", "tipo": "bash", "patron": "(?<![\\w./@-])(?:zernio|@zernio\\/cli(?:@\\S+)?)\\s+(?:-\\S+\\s+)*[a-z-]+:(?!(?:(?:list|get|search|validate|check)(?=-|(?![a-z]))|(?:health|best-time|daily|posts|comments|conversations?|messages|reviews|post-comments|stats|login|set|follower-stats|tiktok-creator-info)(?![a-z-])))[a-z-]+", "motivo": "El programa de Zernio va a publicar, cambiar, borrar o mandar algo en tus cuentas. Revisa qué es antes de aprobar."}
   ],
   "negar_siempre": [
     {

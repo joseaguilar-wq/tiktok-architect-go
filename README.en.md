@@ -118,7 +118,7 @@ CLAUDE.md                                who you are, what your agent does, its 
 .claude/rules/vender.md                  only if you sell on TikTok Shop: your country first and fees to confirm
 .claude/hooks/                           the guard, which travels with your agent even without the plugin
 .claude/settings.json                    sane permissions: no permission bypass, .env blocked
-.mcp.json                                only if you connect tools; your keys stay in .env
+.mcp.json                                only if you connect a tool in this folder; your keys stay in .env
 memoria/                                 voice, brand, goals, log, learnings, topics and batches
 trabajo/                                 each delivery in its own dated folder, with its recibo.md
 ESTADO.md                                what was done, what's next and what was decided
@@ -185,8 +185,11 @@ numbers on its own, you can connect a tool:
 | Connector | What for | Key |
 |---|---|---|
 | TikTok Studio export | Your per-video numbers for the last 60 days and your followers; it's the way to start | None: you download it on the web |
-| [Zernio](https://zernio.com) | Read stats (retention, with a Business connection), comments and messages; schedule and reply on your “yes” | None: you sign in with your account. Optional: `ZERNIO_API_KEY` |
+| [Zernio](https://zernio.com) | Read stats (retention, with a Business connection), comments and messages; schedule and reply on your “yes” | None: you add it to your Claude account and sign in. Optional: `ZERNIO_API_KEY` |
 | Official TikTok API | Only if you already have an app approved by TikTok: without that audit, everything you post stays private | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_ACCESS_TOKEN` |
+
+To connect Zernio: open your account there, connect your TikTok, [add it to Claude with this link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Zernio&connectorUrl=https%3A%2F%2Fmcp.zernio.com%2Fv2%2Fmcp)
+and restart Claude Code. A scheduled video goes out as public; to review it first, ask for a draft.
 
 TikTok's official ads connector isn't installed: promoting spends money and, if you connect it yourself, the guard
 asks you before every change. `env.example` says where each key comes from. Copy it as `.env` and fill it in yourself.

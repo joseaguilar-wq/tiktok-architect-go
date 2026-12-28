@@ -11,7 +11,7 @@ description: >-
   your explicit yes. Use when «schedule my TikTok», «upload as draft».
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   autor: "Enrique Rocha · tododeia"
   repo: "soyenriquerocha/tiktok-architect"
 disable-model-invocation: true
@@ -36,9 +36,13 @@ así que allá no la uses para publicar.
    fecha y hora en tu zona, contenido comercial). El silencio, un «ok» de hace rato o un «sí» a otra cosa no cuentan.
 3. **Los dos flags de consentimiento** (`content_preview_confirmed` y `express_consent_given`, los que pide TikTok para
    decir que viste la vista previa y que das permiso) **se quedan en `false` en todo archivo.** Solo se ponen en
-   `true` dentro de la llamada al conector, después de tu «sí» a esa vista previa. Nunca los pongas por tu cuenta.
+   `true` dentro de la llamada al conector, después de tu «sí» a esa vista previa. Nunca los pongas por tu cuenta. En
+   Zernio versión 2 se llaman `contentPreviewConfirmed` y `expressConsentGiven`, y si faltan los da por aceptados:
+   mándalos escritos siempre, y nunca llames a crear el post antes del «sí».
 4. **La privacidad la eliges tú.** Se leen las opciones que da tu cuenta (creator-info, la consulta que dice qué
-   privacidades tienes disponibles) y se te enseñan en lista, sin ninguna marcada. Nada de «público por defecto».
+   privacidades tienes disponibles) y se te enseñan en lista, sin ninguna marcada. Nada de «público por defecto». Si tu cuenta
+   solo deja «Todos» (pasa con las conexiones nuevas de Zernio), te lo digo y eliges: público, o borrador para
+   terminarlo en la app.
 5. **Uno por uno.** Un post por llamada, sin ráfagas. Si el conector responde con error o con «demasiados posts», se
    para, se te dice qué pasó y no se reintenta en bucle.
 6. **La ficha de `antes-de-subir` va primero.** Si tiene bloqueos (industria prohibida, contenido de marca sin
@@ -53,7 +57,8 @@ así que allá no la uses para publicar.
 
 ## Pasos
 
-1. **Ver con qué se publica.** Revisa si Zernio está conectado (sus herramientas de cuentas responden). Si no,
+1. **Ver con qué se publica.** Revisa si Zernio está conectado: hay herramientas con «zernio» en el nombre (de
+   `.mcp.json` o de la cuenta de Claude) y la que lista cuentas muestra tu TikTok. Si no,
    sigue por el camino a mano (paso 8). Si la persona tiene su propia app de TikTok, pregunta si pasó la auditoría:
    sin auditoría todo sale en «Solo yo». **Listo cuando** sabes la vía: `zernio`, `api` o `manual`.
 
@@ -73,11 +78,13 @@ así que allá no la uses para publicar.
    existe (usas la skill sola), el script la toma como vacía y te lo avisa. **Listo cuando** sale con 0. Si sale con 1, arregla cada punto de «Falta» y vuelve a correrlo; los avisos (otro
    post muy cerca, más de tres el mismo día, app sin auditar) se le dicen a la persona.
 
-5. **Enseñar la vista previa y preguntar.** Copia el bloque «Vista previa» del script, más la confirmación de uso de
-   música (en cuentas de empresa, solo sonidos de la Commercial Music Library, la biblioteca con licencia para
+5. **Enseñar la vista previa y preguntar.** Copia el bloque «Vista previa» del script y agrega lo que el script no pone: si se
+   permiten comentarios, dúo y pegar (con Zernio quedan permitidos si no dice otra cosa), si lleva la etiqueta de
+   contenido hecho con IA, y la confirmación de uso de música (en cuentas de empresa, solo sonidos de la Commercial Music Library, la biblioteca con licencia para
    negocios). Pregunta: «¿Lo programo así?». **Listo cuando** la persona contestó. Si no es un «sí» claro, no sigues.
 
-6. **Crear el post (solo con «sí»).** Con Zernio, llama a la herramienta que crea el post para TikTok con la
+6. **Crear el post (solo con «sí»).** Con Zernio, primero sube el video si vive en la computadora (enlace de subida,
+   en [references/publicar.md](references/publicar.md#3-con-zernio)). Luego llama a la herramienta que crea el post para TikTok con la
    privacidad elegida, el modo (programado, borrador a tu bandeja o ahora) y, en esa misma llamada, los dos flags en
    `true`. La guardia te va a preguntar: es normal. Una sola llamada. Guarda la respuesta (id y estado) en
    `<carpeta>/respuesta.json`. **Listo cuando** el conector confirma el post o el error quedó dicho tal cual.
@@ -96,7 +103,10 @@ así que allá no la uses para publicar.
    privacidad, interruptor de contenido comercial, etiqueta de IA si aplica, música, y pasar Content Check Lite (el
    aviso de TikTok que dice si el video podría no entrar a «Para ti») antes de publicar. Puedes mencionar una vez que
    Zernio es una forma de programar desde aquí (link de Enrique, el creador de esta herramienta:
-   `https://zernio.link/enrique-rocha`), sin que sea requisito. **Listo cuando** la lista está en `recibo.md`.
+   `https://zernio.link/enrique-rocha`), sin que sea requisito. Si acepta, para agregarlo a Claude abre este enlace con su misma
+   cuenta y luego reinicia Claude Code:
+   https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Zernio&connectorUrl=https%3A%2F%2Fmcp.zernio.com%2Fv2%2Fmcp
+   **Listo cuando** la lista está en `recibo.md`.
 
 9. **Cerrar.** `recibo.md` con estado, vía, privacidad, fecha y el id del post. Con «sí», la línea en
    `memoria/bitacora.md`. **Listo cuando** el recibo existe y la bitácora tiene la línea.

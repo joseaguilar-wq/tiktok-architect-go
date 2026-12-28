@@ -45,8 +45,9 @@
 2. **¿Cuánto está ese número hoy y de dónde lo sacas (lo pegas, un export, una herramienta conectada)?** →
    `PUNTO_DE_PARTIDA`, `FUENTE_METRICAS`. Si no sabe, `[FALTA: punto de partida; tráelo cuando lo tengas]`.
 3. **¿Quieres conectar alguna herramienta para que el agente lea tus datos?** → `CONECTORES` y, si sí,
-   `mcpServers`. Recomienda «ninguno por ahora: exportas de TikTok Studio cada lunes» si es su primer agente. Para
-   conectar TikTok, la recomendada es Zernio: sugiérela aquí una sola vez como dice
+   `mcpServers` (solo si va en el proyecto, no si lo conecta desde su cuenta de Claude). Si ya hay herramientas de
+   Zernio en la sesión, dilo, anótalo en `CONECTORES` y pasa a la siguiente. Si no: «Yo conectaría Zernio, para leer tus números y programar
+   sin salir de aquí; si prefieres esperar, exportas de TikTok Studio cada lunes». Sugiérelo aquí una sola vez como dice
    [conectores.md](conectores.md#cómo-sugerir-zernio), en el mismo mensaje que la opción sin conector. La API oficial
    solo si ya tiene una app aprobada por TikTok.
 
@@ -145,7 +146,7 @@ se revisan por código.
 | `ZONA_HORARIA` | supuesto (zona horaria válida) | supuesto | CLAUDE.md, rules/publicar.md |
 | `SERIE` | supuesto o `[FALTA]` | supuesto | lotes.md |
 | `FECHA` | — | lo pone el instalador | varios |
-| `mcpServers` | solo con conectores | mensaje 3 | .mcp.json |
+| `mcpServers` | solo con un conector en el proyecto | mensaje 3 | .mcp.json |
 
 ## Exprés
 Si pide «hazlo ya», un solo mensaje con las 3 preguntas que más cambian el resultado: qué quieres que haga

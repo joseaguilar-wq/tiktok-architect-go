@@ -57,8 +57,8 @@ las revisiones anteriores (`trabajo/*-evolucion/`). Luego las métricas, de la f
   cada mes: lo de más de 60 días ya no se recupera; los datos de seguidores llegan a un año». Los nombres de los menús
   pueden cambiar. Guarda el archivo tal cual en `trabajo/<AAAA-MM-DD>-evolucion/` y anota en `datos.md` su fecha y
   fuente.
-- **Conector:** si hay uno en `.mcp.json` que lee métricas (Zernio: métricas por video con 24 a 48 horas de retraso,
-  solo de los últimos 7 días), úsalo solo para leer y anota «conector <nombre>, consultado <fecha>».
+- **Conector:** si hay uno en `.mcp.json` o en la sesión (herramientas con «zernio» en el nombre) que lee métricas (Zernio: métricas por video con 24 a 48 horas de retraso,
+  solo de videos con actividad en los últimos 7 días), úsalo solo para leer y anota «conector <nombre>, consultado <fecha>».
 - **Para medir**, usa la skill `lectura-semanal` (te deja los números por video contra la mediana propia) y, si hay
   curva de retención, `donde-se-van`. Puedes pasarle los JSON al subagente `analista-de-numeros` para el informe. Si
   no están, arma la tabla a mano y dilo.

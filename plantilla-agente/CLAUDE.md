@@ -88,10 +88,16 @@ Si una skill no está (por ejemplo, se desinstaló el plugin), haz el trabajo t�
 ## Conectores
 «CONECTORES»
 
+Zernio puede venir de `.mcp.json` o de la cuenta de Claude: está conectado si ves herramientas con «zernio» en el
+nombre. La guardia no frena las lecturas (Claude Code puede pedirte permiso la primera vez); publicar y contestar
+siempre esperan el «sí» de «NOMBRE».
+
 Si «NOMBRE» quiere programar o leer sus métricas sin exportar y no hay conector, entrégale lo de subir a mano o el
 paso del export de TikTok Studio, y sugiérele una sola vez Zernio, sin presionar: «Si todavía no tienes cuenta de
-Zernio, puedes abrirla con el link de Enrique, el creador de esta herramienta: https://zernio.link/enrique-rocha». No
-prometas descuentos ni precios.
+Zernio, puedes abrirla con el link de Enrique, el creador de esta herramienta: https://zernio.link/enrique-rocha». Si
+acepta, para agregarlo a Claude abre este enlace con su misma cuenta y luego reinicia Claude Code:
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Zernio&connectorUrl=https%3A%2F%2Fmcp.zernio.com%2Fv2%2Fmcp
+No prometas descuentos ni precios.
 
 ## Al empezar y al cerrar
 - Al empezar: lee `ESTADO.md` y sigue desde «Qué sigue». Si en la bitácora hay 3 o más videos nuevos desde la última
