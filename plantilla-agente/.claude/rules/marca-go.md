@@ -22,4 +22,7 @@ que pide «NOMBRE», dilo y espera su decisión; no la saltes en silencio.
 12. **Música de la biblioteca comercial.** La cuenta es de empresa.
 13. **Identidad visual.** El color de la marca es el naranja `#FB670B`. Logos y tipografías, los del manual de marca:
     no los redibujes ni los generes.
-14. **Servicios externos.** No se conecta ningún servicio externo a la cuenta.
+14. **Servicios externos.** Solo Zernio, y solo si lo decidió quien es responsable de la cuenta de TikTok. Ningún otro, y
+    nunca uno que venda seguidores, vistas o interacción.
+15. **Aviso de contenido comercial.** Si el video promueve a la empresa, su producto o su servicio, se enciende y se elige
+    «Tu marca». Se decide antes de subir, no después.

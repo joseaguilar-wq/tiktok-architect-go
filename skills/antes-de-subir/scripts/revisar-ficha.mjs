@@ -36,6 +36,7 @@ const SIEMPRE = ['tipo_cuenta', 'pais', 'ia_realista', 'pago_o_regalo', 'industr
 
 const REGLA = {
   marca: 'Política de contenido de marca de TikTok',
+  propio: 'Cómo promocionar una marca, producto o servicio (ayuda de TikTok)',
   pais: 'Requisitos por país para contenido de marca',
   ia: 'Normas de la comunidad: contenido hecho con IA',
   musica: 'Commercial Music Library (cuentas de empresa)',
@@ -52,7 +53,7 @@ Uso:
 ficha.json:
   { "tipo_cuenta": "creador", "pais": "MX",
     "ia_realista": false, "etiqueta_ia": null,
-    "pago_o_regalo": true, "interruptor_comercial": true, "privacidad": "publico",
+    "promueve_lo_propio": false, "pago_o_regalo": true, "interruptor_comercial": true, "privacidad": "publico",
     "industria": "ninguna", "musica": "cml",
     "material_ajeno": false, "aporte_propio": "",
     "testimonios": "ninguno", "dirigido_a_menores": false, "trailer": false }
@@ -60,10 +61,12 @@ ficha.json:
   tipo_cuenta: ${TIPOS_CUENTA.join(' · ')} · pais: código de 2 letras (MX, ES, CO…)
   industria: ${INDUSTRIAS.join(' · ')}
   musica: ${MUSICA.join(' · ')} · privacidad: ${PRIVACIDAD.join(' · ')} · testimonios: ${TESTIMONIOS.join(' · ')}
-  pago_o_regalo: true si hubo pago, producto regalado o enlace de afiliado.
+  pago_o_regalo: true si hubo pago, producto regalado o enlace de afiliado de otra marca.
+  promueve_lo_propio: true si el video promueve tu negocio, tu producto o tu servicio. En una cuenta de empresa sin
+  pago de otra marca hay que decidirlo.
 
 Bloquea (salida 1): una decisión vacía · contenido de marca sin interruptor comercial o en privado · industria
-prohibida con contenido de marca · IA realista sin etiqueta · cuenta de empresa con música fuera de la Commercial Music
+prohibida con contenido de marca · promueves lo tuyo sin interruptor comercial · IA realista sin etiqueta · cuenta de empresa con música fuera de la Commercial Music
 Library · material ajeno sin aporte propio · testimonios inventados.
 Avisa: requisitos por país (menores y tráilers) · música de tendencia en contenido de marca · industria prohibida sin
 pago (revisa las Normas). Siempre recuerda pasar Content Check Lite si te aparece.
@@ -105,6 +108,7 @@ export function revisar(ficha) {
   if (pais !== null && !/^[A-Z]{2}$/.test(pais)) b('decision', `«pais» «${pais}» no es un código de 2 letras en mayúsculas (MX, ES, CO…)`);
   const ia = bool('ia_realista');
   const marca = bool('pago_o_regalo');
+  const propio = bool('promueve_lo_propio');
   const ajeno = bool('material_ajeno');
   const industria = enLista('industria', INDUSTRIAS);
   const musica = enLista('musica', MUSICA);
@@ -129,8 +133,24 @@ export function revisar(ficha) {
       a('musica', 'es contenido de marca con música de tendencia: usa la Commercial Music Library o música con licencia para no arriesgar silencio o retiro');
     }
     recordatorios.push('Al subir, en «Contenido comercial» elige «Tu marca» si te promueves tú o «Contenido de marca» si te pagó o regaló otra marca.');
+    if (propio === true) recordatorios.push('Este video también promueve lo tuyo: marca las dos opciones, «Tu marca» y «Contenido de marca».');
   } else if (marca === false && industria && INDUSTRIAS_PROHIBIDAS[industria]) {
     a('marca', `el tema toca ${INDUSTRIAS_PROHIBIDAS[industria]}: aunque no haya pago, revisa las Normas de la comunidad antes de subir`);
+  }
+
+  // Promover lo propio: TikTok pide el aviso aunque nadie haya pagado, y una cuenta de empresa casi siempre lo hace.
+  if (marca !== true) {
+    if (propio === true) {
+      const interruptor = bool('interruptor_comercial');
+      if (interruptor === null) b('decision', '«interruptor_comercial» está vacío: si promueves tu negocio, tu producto o tu servicio hay que decidirlo');
+      else if (interruptor === false) b('propio', 'el video promueve tu negocio, tu producto o tu servicio y el interruptor de contenido comercial está apagado: actívalo y elige «Tu marca»; sin el aviso TikTok puede quitar o restringir el video');
+      if (tipo !== 'empresa' && (musica === 'tendencia' || musica === 'biblioteca-general')) {
+        a('musica', 'promueves lo tuyo con música de tendencia: usa la Commercial Music Library o música con licencia para no arriesgar silencio o retiro');
+      }
+      recordatorios.push('Al subir, enciende «Divulgar contenido comercial» y elige «Tu marca»: el video sale con la etiqueta «Contenido promocional». Según TikTok, eso no cambia su distribución.');
+    } else if (propio === null && marca === false && tipo === 'empresa' && vacio(ficha.promueve_lo_propio)) {
+      b('decision', '«promueve_lo_propio» está vacío: en una cuenta de empresa decide si el video promueve tu negocio, tu producto o tu servicio');
+    }
   }
 
   // IA realista.

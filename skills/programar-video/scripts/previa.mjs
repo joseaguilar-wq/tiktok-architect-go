@@ -158,7 +158,7 @@ export function revisar(post, op = {}) {
     if (!cc.tu_marca && !cc.contenido_de_marca) fallos.push('el interruptor de contenido comercial está encendido: marca «Tu marca» o «Contenido de marca»');
     if (cc.contenido_de_marca && priv === 'SELF_ONLY') fallos.push('el contenido de marca no puede ser privado («Solo yo»)');
   } else if (cc.activo === undefined) {
-    fallos.push('[FALTA: ¿hubo pago, producto regalado o afiliación?] («contenido_comercial.activo» true o false)');
+    fallos.push('[FALTA: ¿promueves lo tuyo, o hubo pago, producto regalado o afiliación?] («contenido_comercial.activo» true o false)');
   }
 
   // Ficha de antes-de-subir
@@ -171,8 +171,8 @@ export function revisar(post, op = {}) {
     for (const x of b.bloqueos) fallos.push(`antes-de-subir bloquea: ${x}`);
     // Con la ficha cruda se puede cruzar: si ahí dijo que hubo pago, regalo o afiliación, el post no puede ir con el
     // contenido comercial apagado.
-    if (esFichaCruda(ficha) && (ficha.pago_o_regalo === true || ficha.interruptor_comercial === true) && cc.activo === false)
-      fallos.push('la ficha de antes-de-subir dice que hubo pago, regalo o afiliación, pero el post trae el contenido comercial apagado («contenido_comercial.activo»)');
+    if (esFichaCruda(ficha) && (ficha.pago_o_regalo === true || ficha.promueve_lo_propio === true || ficha.interruptor_comercial === true) && cc.activo === false)
+      fallos.push('la ficha de antes-de-subir dice que hubo pago, regalo o afiliación, o que promueves lo tuyo, pero el post trae el contenido comercial apagado («contenido_comercial.activo»)');
   }
 
   // Fecha

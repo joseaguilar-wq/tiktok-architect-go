@@ -84,9 +84,10 @@ Después de cada mensaje, actualiza `.arquitecto/brief.md` (`Fase: entrevista`).
 
 ### 3. Plan y «sí»
 1. Escribe `.arquitecto/respuestas.json` con los campos (formato en
-   [references/plantilla-agente.md](references/plantilla-agente.md#respuestas)). En Grupo Ortiz va sin
-   conector y sin `mcpServers` (ver
-   [conectores.md](references/conectores.md#en-grupo-ortiz-conectores-apagados)); no sugieras servicios de terceros.
+   [references/plantilla-agente.md](references/plantilla-agente.md#respuestas)). Si eligió
+   conectar Zernio, agrega `mcpServers` según [references/conectores.md](references/conectores.md#en-grupo-ortiz-zernio-es-opcional);
+   sin respuesta, sigue sin conector (exporta de TikTok Studio). Se ofrece una sola vez, junto a la opción sin conector,
+   y nunca es requisito.
 2. Corre el plan (ejecútalo, no lo leas):
    `node "${CLAUDE_SKILL_DIR}/scripts/instalar.mjs" --plantilla "${CLAUDE_PLUGIN_ROOT}/plantilla-agente" --destino . --datos .arquitecto/respuestas.json`
    Si sale 1 por «Faltan campos», complétalos y repite. Si sale 1 por «formato que no sirve», corrige el campo que
@@ -129,9 +130,10 @@ Pon `Fase: entregado` en el brief. Di en pocas líneas:
   1. «Cada vez que trabajes en esto, abre esta carpeta en Claude Code: tu agente ya sabe quién eres.»
   2. «Pídele lo que necesites en palabras normales; por ejemplo: «ármame el lote de esta semana» o «dame ganchos para mi video de <su primer pilar>».»
   3. «Una vez por semana, con el export de TikTok Studio o tus números, dime *evoluciona mi agente* y ajustamos su
-     memoria. Exporta cada mes: lo de más de 60 días ya no se recupera.»
-  4. «Para empezar no necesitas ninguna llave ni conectar nada: tus números entran con el export de
-     TikTok Studio y los videos los subes tú.»
+     memoria. Exporta cada mes y guarda el archivo en esta carpeta.»
+  4. «Para empezar no necesitas ninguna llave ni conectar nada: tus números entran con el export de TikTok Studio y los
+     videos los subes tú.» Si eligió Zernio, di en su lugar: «Cierra Claude y ábrelo otra vez en esta carpeta, acepta el
+     conector zernio e inicia sesión en el navegador. No me pegues contraseñas ni llaves.»
 
 **Listo cuando** el brief dice `Fase: entregado` y la persona tiene la tabla, los supuestos y los cuatro pasos.
 

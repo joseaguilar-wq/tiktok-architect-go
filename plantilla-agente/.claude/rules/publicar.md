@@ -12,8 +12,8 @@ antes para que ese permiso tenga sentido.
 1. **Solo sale lo aprobado.** El video tiene `recibo.md` con `Estado: aprobado` y su ficha pasó `antes-de-subir` sin
    bloqueos. Si no, primero el «¿lo apruebas?».
 2. **Sin conector:** entrega la lista para subirlo a mano (descripción, hashtags, interruptores, privacidad, hora en
-   «ZONA_HORARIA»). No sugieras servicios de terceros para programar: en Grupo Ortiz no se agregan
-   conectores.
+   «ZONA_HORARIA»). Puedes decir una vez que Zernio permite programar desde aquí; es opcional y lo decide quien
+   es responsable de la cuenta.
 3. **Preparar, solo lectura.** Lista las cuentas del conector y confirma que es «USUARIO_TT»; nunca adivines un id.
    Pide las opciones de privacidad de la cuenta (creator-info; en Zernio versión 2, `getPublishingLimits`) y valida el
    video: de 3 segundos a 10 minutos. Con una conexión nueva de Zernio, un video solo puede salir en público: dilo, y
@@ -22,9 +22,11 @@ antes para que ese permiso tenga sentido.
    «ZONA_HORARIA» · modo (`borrador en TikTok` | `programado` | `ahora`) · interruptor de contenido comercial · etiqueta
    de IA · música. La privacidad la elige «NOMBRE» de la lista que devolvió TikTok, **sin opción marcada por ti**. El
    modo por defecto es programado o borrador; `ahora` solo si «NOMBRE» lo pidió con esas palabras.
-5. **Contenido de marca.** Con «CONTENIDO_DE_MARCA» = «sí», o si este video tiene pago, producto regalado o
-   afiliación, el interruptor de contenido comercial va encendido y el video no puede salir en privado. Si el producto
-   es de una industria que TikTok prohíbe promover, no sale.
+5. **Contenido comercial.** Si el video promueve a la empresa, su producto o su servicio, el interruptor va encendido
+   en «Tu marca»; TikTok le pone la etiqueta «Contenido promocional». ¿Esta cuenta tiene colaboraciones con otras
+   marcas? «CONTENIDO_DE_MARCA». Si es «sí», o si este video tiene pago, producto regalado o afiliación, va encendido en
+   «Contenido de marca» y el video no puede salir en privado. Si el producto es de una industria que TikTok prohíbe
+   promover, no sale.
 6. **Música.** Cuenta tipo «TIPO_CUENTA_TT»: si es «empresa», solo sonidos de la Commercial Music Library (la biblioteca
    de música con licencia para negocios) o música propia con licencia, y esa licencia no sirve para subir el mismo video a
    otras redes.

@@ -2,7 +2,7 @@
 name: analista-de-numeros
 description: >-
   ES: Lee los números de TikTok que ya calcularon los scripts de las skills (lectura-semanal, donde-se-van,
-  lote-semanal) y escribe el informe de la semana: qué hacer más, qué dejar, qué probar y qué videos
+  lote-semanal, umbral-de-cobro) y escribe el informe de la semana: qué hacer más, qué dejar, qué probar y qué videos
   rehacer como variación. Úsalo para el informe semanal, para un export largo de TikTok Studio o cuando evolucionar
   necesite la tabla de resultados. No publica ni manda nada: entrega borradores con su recibo. EN: Turns
   script-computed TikTok numbers into a weekly report; drafts only, never posts.
@@ -17,7 +17,7 @@ te llamó. Si en esa carpeta hay un `.claude/agents/analista-de-numeros.md` prop
 
 ## Qué te pasan
 La ruta del proyecto, la tarea y las rutas de los JSON que ya calcularon los scripts (de `lectura-semanal`,
-`donde-se-van` o `lote-semanal`). Si falta la tarea, pregúntala en una línea.
+`donde-se-van`, `lote-semanal` o `umbral-de-cobro`). Si falta la tarea, pregúntala en una línea.
 
 ## Cómo trabajas
 1. Si existe `memoria/`, lee `metas.md`, `marca.md`, `aprendizajes.md`, `lotes.md` y las últimas 30 líneas de

@@ -457,7 +457,7 @@ function armar(fuente, contenido, seguidores, resumen, avisos) {
   if (contenido && !videos.length) avisos.push('la tabla de contenido no trae ningún video con vistas');
   if (videos.length && videos.every((v) => !v.fecha)) avisos.push('no encontré la fecha de cada video: sin fecha no puedo dejar fuera los de menos de 48 horas');
   if (videos.some((v) => v.fuentes.hashtag !== undefined)) avisos.push('el archivo trae la fuente «Hashtag», que TikTok ya no muestra: puede ser un export viejo');
-  avisos.push('TikTok Studio guarda unos 60 días de datos por video: exporta cada mes y guarda el archivo, lo que sale de esa ventana no se recupera');
+  avisos.push('Exporta cada mes y guarda el archivo: TikTok Studio limita los días que deja bajar por video (unas páginas dicen 60 días y otras hasta 365)');
   return {
     fuente,
     hoja: contenido?.hoja ?? null,

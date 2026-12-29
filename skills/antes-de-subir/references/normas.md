@@ -24,11 +24,17 @@ octubre de 2026), y guías para publicar por API, https://developers.tiktok.com/
 - Al encenderlo se elige «Tu marca» (te promueves tú o tu negocio) o «Contenido de marca» (te pagó o regaló otra
   marca).
 - El contenido de marca no puede quedar en privado.
+- **Lo propio también lleva aviso.** Promocionarte a ti o a tu negocio, sin que nadie pague, pide encender el ajuste y
+  elegir «Tu marca»: el video sale con la etiqueta «Contenido promocional» (con «Contenido de marca», «Colaboración de
+  pago»). Sin el aviso, TikTok puede quitar o restringir la publicación. Dice que el ajuste no cambia la distribución y
+  que, ya publicado, el tipo no se puede cambiar. Fuente: ayuda de TikTok, «Cómo promocionar una marca, producto o
+  servicio», https://www.tiktok.com/support/faq_detail?id=7636670088170904085 (leída el 2026-12-29).
 - No se pueden promover: productos para adultos, tabaco y nicotina, drogas, esquemas piramidales o multinivel, ciertos
   fármacos, productos para bajar de peso, armas, falsificaciones ni publicidad política. Tampoco presionar a niños para
   comprar.
 
-En el script: pago sin interruptor, marca en privado o industria prohibida con pago **bloquean**. Industria prohibida
+En el script: promover lo propio sin interruptor **bloquea**, y en una cuenta de empresa sin pago hay que decidir
+`promueve_lo_propio`. Pago sin interruptor, marca en privado o industria prohibida con pago **bloquean**. Industria prohibida
 sin pago **avisa** (revisa las Normas de la comunidad).
 
 ## 2. Requisitos por país
@@ -115,6 +121,7 @@ Fuente: comunicado de TikTok, https://newsroom.tiktok.com/new-trust-and-safety-t
   "pais": "MX",
   "ia_realista": false,
   "etiqueta_ia": null,
+  "promueve_lo_propio": false,
   "pago_o_regalo": true,
   "interruptor_comercial": true,
   "privacidad": "publico",
@@ -132,11 +139,12 @@ Fuente: comunicado de TikTok, https://newsroom.tiktok.com/new-trust-and-safety-t
 |---|---|
 | `tipo_cuenta` | `personal`, `creador`, `empresa` |
 | `pais` | código de 2 letras en mayúsculas (`MX`, `ES`, `CO`…) |
-| `ia_realista`, `etiqueta_ia`, `pago_o_regalo`, `interruptor_comercial`, `material_ajeno` | `true` o `false` |
+| `ia_realista`, `etiqueta_ia`, `promueve_lo_propio`, `pago_o_regalo`, `interruptor_comercial`, `material_ajeno` | `true` o `false` |
 | `privacidad` | `publico`, `amigos`, `solo-yo` |
 | `industria` | `ninguna`, `otra`, `adultos`, `tabaco-nicotina`, `drogas`, `multinivel`, `farmacos`, `bajar-de-peso`, `armas`, `falsificaciones`, `politica` |
 | `musica` | `cml`, `propia`, `original`, `sin-musica`, `tendencia`, `biblioteca-general` |
 | `testimonios` | `ninguno`, `reales`, `inventados` |
 
 Siempre se deciden: `tipo_cuenta`, `pais`, `ia_realista`, `pago_o_regalo`, `industria`, `musica`, `material_ajeno`.
-Con pago: `interruptor_comercial` y `privacidad`. Con IA realista: `etiqueta_ia`. Con material ajeno: `aporte_propio`.
+En cuenta de empresa sin pago: `promueve_lo_propio`. Si promueve lo propio: `interruptor_comercial`. Con pago:
+`interruptor_comercial` y `privacidad`. Con IA realista: `etiqueta_ia`. Con material ajeno: `aporte_propio`.

@@ -47,8 +47,9 @@ así que allá no la uses para publicar.
    para, se te dice qué pasó y no se reintenta en bucle.
 6. **La ficha de `antes-de-subir` va primero.** Si tiene bloqueos (industria prohibida, contenido de marca sin
    interruptor, una decisión vacía), no se programa.
-7. **Contenido comercial.** Si hubo pago, producto regalado o afiliación, el interruptor va encendido con «Tu marca»
-   o «Contenido de marca», y el contenido de marca no puede quedar en «Solo yo».
+7. **Contenido comercial.** Si el video promueve tu propio negocio, tu producto o tu servicio, el interruptor va
+   encendido con «Tu marca». Si hubo pago, producto regalado o afiliación, va con «Contenido de marca», y ese no puede
+   quedar en «Solo yo».
 8. **Sin scraping.** Solo se usa el conector que tú conectaste (Zernio) o la API oficial con tu propia app. Nunca se
    abre TikTok con un navegador automático.
 9. **Cierre fijo:** vista previa lista para copiar + `recibo.md` + «¿lo programo así?». Con «sí» y el post creado,
@@ -63,7 +64,7 @@ así que allá no la uses para publicar.
    sin auditoría todo sale en «Solo yo». **Listo cuando** sabes la vía: `zernio`, `api` o `manual`.
 
 2. **Juntar el post.** Del lote y de las skills `palabra-clave` y `antes-de-subir`: archivo del video, duración en
-   segundos, descripción con hashtags, fecha y hora en la zona de la persona y si hubo pago o regalo. Lo que falte,
+   segundos, descripción con hashtags, fecha y hora en la zona de la persona, si promueve lo propio y si hubo pago o regalo. Lo que falte,
    `[FALTA: …]` y se pregunta. **Listo cuando** existe `trabajo/<AAAA-MM-DD>-<video>/post.json` con el formato de
    [references/publicar.md](references/publicar.md) y los flags en `false`.
 
@@ -101,8 +102,9 @@ así que allá no la uses para publicar.
 
 8. **Camino a mano (sin conector).** Entrega la lista para subirlo desde la app: archivo, descripción para copiar,
    privacidad, interruptor de contenido comercial, etiqueta de IA si aplica, música, y pasar Content Check Lite (el
-   aviso de TikTok que dice si el video podría no entrar a «Para ti») antes de publicar. No sugieras servicios de
-   terceros para programar: en Grupo Ortiz no se agregan conectores.
+   aviso de TikTok que dice si el video podría no entrar a «Para ti») antes de publicar. Puedes decir una vez
+   que conectar Zernio permite programar desde aquí, sin que sea requisito: es un servicio externo y lo decide quien es
+   responsable de la cuenta. Cómo se conecta: el `CLAUDE.md` de la carpeta, sección «Conectores».
    **Listo cuando** la lista está en `recibo.md`.
 
 9. **Cerrar.** `recibo.md` con estado, vía, privacidad, fecha y el id del post. Con «sí», la línea en

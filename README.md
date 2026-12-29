@@ -1,8 +1,8 @@
 # TikTok Architect en Grupo Ortiz
 
 Plugin de Claude que entrevista a quien lleva una cuenta de TikTok y le arma un asistente en su carpeta: temas, plan
-de la semana, ganchos, libretos medidos en segundos, descripción con palabra clave, revisión antes de subir y lectura
-de números. Nada se publica, se contesta ni se paga sin un «sí».
+de la semana, ganchos, libretos medidos en segundos, descripción con palabra clave, revisión antes de subir, comentarios,
+lectura de números y cuentas para cobrar o vender. Nada se publica, se contesta ni se paga sin un «sí».
 
 Lo usa el equipo de Marketing de Grupo Ortiz en sus cuentas de empresa.
 
@@ -34,11 +34,11 @@ Para empezar, abre la carpeta de la cuenta en Claude y escribe «arma mi agente 
 
 | Ajuste | Detalle |
 |---|---|
-| Sin enlaces de referido | El asistente no recomienda servicios de pago ni usa enlaces de afiliado |
-| Conectores apagados | La entrevista no ofrece conectar servicios externos. Los números entran por el export de TikTok Studio |
+| Sin enlaces de referido | El asistente no usa enlaces de afiliado |
+| Conexión opcional | Se empieza con el export de TikTok Studio. Zernio se ofrece una vez, como opción, y se conecta en la carpeta (`.mcp.json`) |
+| Aviso de «Tu marca» | `antes-de-subir` pide decidir si el video promueve a la empresa y bloquea si falta el aviso de contenido comercial |
 | Reglas de marca | Cada asistente se instala con `.claude/rules/marca-go.md` |
-| Respuestas ya puestas | País, edad, tipo de cuenta, venta y conectores no se preguntan: `skills/empezar/references/grupo-ortiz.md` |
-| Solo lo que aplica | Sin skills de cobro como creador ni de margen de TikTok Shop |
+| Respuestas ya puestas | País, edad, tipo de cuenta y venta no se preguntan: `skills/empezar/references/grupo-ortiz.md` |
 
 Los programas del plugin (`scripts/`, `hooks/` y los `.mjs` de cada skill) no se conectan a internet ni instalan
 dependencias: solo necesitan Node.js.
@@ -58,7 +58,9 @@ dependencias: solo necesitan Node.js.
 | «Revisa mis números de TikTok» | `lectura-semanal` |
 | «¿En qué segundo se me va la gente?» | `donde-se-van` |
 | «Evoluciona mi agente» | `evolucionar` |
-| `/tiktok-architect:programar-video` | `programar-video`: sin conector deja la lista para subir a mano |
+| `/tiktok-architect:programar-video` | `programar-video`: con Zernio programa con tu «sí»; sin conector deja la lista para subir a mano |
+| «¿Ya puedo cobrar en TikTok?» | `umbral-de-cobro` |
+| «¿Me conviene vender en TikTok Shop?» | `margen-tienda` |
 | «Quiero usarlo sin el plugin» | `exportar` |
 
 ## Actualizaciones

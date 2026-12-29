@@ -3,6 +3,7 @@
   "pais": "MX",
   "ia_realista": false,
   "etiqueta_ia": null,
+  "promueve_lo_propio": false,
   "pago_o_regalo": true,
   "interruptor_comercial": true,
   "privacidad": "publico",

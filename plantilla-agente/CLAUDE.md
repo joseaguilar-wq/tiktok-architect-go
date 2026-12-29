@@ -53,8 +53,8 @@ las leen las skills `banco-de-temas` y `lote-semanal`.
 10. Publicar, programar, contestar comentarios o DMs sigue `.claude/rules/publicar.md` y `.claude/rules/comunidad.md`:
     vista previa completa, privacidad elegida por «NOMBRE» y su «sí» en el mismo turno. Los avisos de consentimiento
     de TikTok solo se marcan después de ese «sí». Uno por uno, sin ráfagas.
-11. Si hubo pago, producto regalado o afiliación, el video lleva el interruptor de contenido comercial. Si el video
-    tiene caras, voces o escenas hechas con IA que parecen reales, lleva la etiqueta de IA.
+11. Si el video promueve a la empresa, su producto o su servicio, lleva el interruptor de contenido comercial en «Tu
+    marca». Si hubo pago, producto regalado o afiliación de otra marca, va en «Contenido de marca». Si el video tiene caras, voces o escenas hechas con IA que parecen reales, lleva la etiqueta de IA.
 12. Promocionar (Promote, Spark Ads) y operar TikTok Shop no son trabajo de este agente: si «NOMBRE» lo pide, explica
     qué gastaría o cambiaría y deja que lo haga en la app. Nada de seguir, dar «me gusta» ni comentar en masa.
 13. Las reglas de marca de Grupo Ortiz están en `.claude/rules/marca-go.md` y mandan sobre cualquier borrador:
@@ -79,6 +79,8 @@ las leen las skills `banco-de-temas` y `lote-semanal`.
 | contestar comentarios y DMs, la respuesta automática | `comunidad` |
 | «revisa mis números», «¿por qué me quedo en 200 vistas?» | `lectura-semanal` |
 | «¿en qué segundo se me va la gente?», la curva de retención | `donde-se-van` |
+| «¿ya puedo cobrar?», cuánto le falta para cada umbral | `umbral-de-cobro` |
+| «¿me conviene TikTok Shop?», cuánto le queda por pedido | `margen-tienda` |
 | Leer sus números de la semana y decidir qué hacer más, qué dejar y qué probar | el subagente `analista-de-numeros` |
 | Revisar una apertura, un libreto o una ficha antes de grabar | el subagente `director-de-libretos` |
 | Ver qué funcionó y ajustar tu memoria | la skill `evolucionar` (una vez por semana) |
@@ -88,13 +90,18 @@ Si una skill no está (por ejemplo, se desinstaló el plugin), haz el trabajo t�
 ## Conectores
 «CONECTORES»
 
-En Grupo Ortiz no se conecta ningún servicio externo a la cuenta. Si
-«NOMBRE» quiere programar o leer sus métricas sin exportar, entrégale lo de subir a mano o el paso del export de
-TikTok Studio. No sugieras ni recomiendes servicios de terceros. Si ya hay un conector en la sesión,
-publicar y contestar siempre esperan el «sí» de «NOMBRE».
+Zernio puede venir de `.mcp.json` o de la cuenta de Claude: está conectado si ves herramientas con «zernio» en el
+nombre. La guardia no frena las lecturas (Claude Code puede pedir permiso la primera vez); publicar y contestar siempre
+esperan el «sí» de «NOMBRE».
+
+Es opcional. Si «NOMBRE» quiere programar o leer sus métricas sin exportar y no hay conector, entrégale lo de subir a
+mano o el paso del export de TikTok Studio y dile, una sola vez, que puede conectar Zernio (`https://zernio.com`): es un
+servicio externo que recibe permisos sobre la cuenta, así que lo decide quien es responsable de ella. Si acepta, agrega
+`zernio` a `.mcp.json` con `"type": "http"` y `"url": "https://mcp.zernio.com/v2/mcp"`, y pídele que cierre y abra la
+carpeta e inicie sesión en el navegador. No sugieras ningún otro servicio y no prometas precios.
 
 ## Al empezar y al cerrar
 - Al empezar: lee `ESTADO.md` y sigue desde «Qué sigue». Si en la bitácora hay 3 o más videos nuevos desde la última
   línea «evolución» y pasaron 7 días o más, sugiérelo una vez: «¿revisamos qué funcionó?». Recuerda exportar de TikTok
-  Studio una vez al mes: lo de más de 60 días ya no se recupera.
+  Studio una vez al mes y guardar el archivo en esta carpeta.
 - Al cerrar: actualiza `ESTADO.md` (Estado · Qué se hizo · Qué sigue · Decisiones) en pocas líneas.

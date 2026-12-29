@@ -85,7 +85,7 @@ sí/no se pegan tal cual; una lista se escribe como renglones «- …». `FECHA`
   "METRICA_PRINCIPAL": "videos por semana que superan su mediana de vistas",
   "FRECUENCIA": "cada lunes",
   "FUENTE_METRICAS": "export de TikTok Studio (Analytics → Export Data)",
-  "PUNTO_DE_PARTIDA": "[FALTA: el export de los últimos 60 días]",
+  "PUNTO_DE_PARTIDA": "[FALTA: el export de TikTok Studio]",
   "CONECTORES": "Ninguno por ahora: Ana exporta de TikTok Studio cada lunes.",
   "PRIMERA_PIEZA": "el lote de esta semana y la apertura y el libreto del primer video",
   "EDAD_RANGO": "18+",

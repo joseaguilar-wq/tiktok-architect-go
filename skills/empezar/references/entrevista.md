@@ -15,7 +15,7 @@
 
 ## En Grupo Ortiz
 Antes de preguntar, lee [grupo-ortiz.md](grupo-ortiz.md): trae los campos ya resueltos para las cuentas de la empresa
-(país, edad, tipo de cuenta, venta, conectores) y las reglas de marca. No los preguntes: dilos en «Supuse esto».
+(país, edad, tipo de cuenta, venta) y las reglas de marca. No los preguntes: dilos en «Supuse esto».
 
 ## Cómo preguntar
 - Máximo 3 preguntas por mensaje. Cada una con tu recomendación: «Yo pondría X porque Y». Una opción, no un menú.
@@ -49,9 +49,9 @@ Antes de preguntar, lee [grupo-ortiz.md](grupo-ortiz.md): trae los campos ya res
    mensajes de interesados por semana».
 2. **¿Cuánto está ese número hoy y de dónde lo sacas (lo pegas, un export, una herramienta conectada)?** →
    `PUNTO_DE_PARTIDA`, `FUENTE_METRICAS`. Si no sabe, `[FALTA: punto de partida; tráelo cuando lo tengas]`.
-3. **Conectores: no se pregunta.** En Grupo Ortiz va fijo → `CONECTORES` = «Ninguno: exportas de TikTok
-   Studio cada lunes», sin `mcpServers`. Ver [conectores.md](conectores.md#en-grupo-ortiz-conectores-apagados). Usa el
-   lugar de esta pregunta para otra que falte.
+3. **¿Quieres empezar sin conectar nada o conectar tu TikTok con Zernio?** → `CONECTORES` y, si dice que sí,
+   `mcpServers`. Recomienda: «Yo empezaría sin conectar: exportas de TikTok Studio cada lunes y lo conectamos cuando ya
+   lleves unas semanas». Ofrécelo una sola vez, como dice [conectores.md](conectores.md#en-grupo-ortiz-zernio-es-opcional).
 
 ## Mensaje 4: tu TikTok
 Cambian cómo trabaja el agente día a día. Nunca pidas la contraseña ni la cookie de la cuenta.

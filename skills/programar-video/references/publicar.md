@@ -39,7 +39,7 @@ privacidad del ejemplo son ilustrativos: en tu archivo van, tal cual, los que de
 | `opciones_privacidad` | lo que devolvió creator-info, copiado tal cual; no se inventa |
 | `privacidad` | la que eligió la persona de esa lista; en `borrador` y `manual` puede ir vacía |
 | `fecha` | hora local de la persona, `AAAA-MM-DDTHH:MM` |
-| `contenido_comercial.activo` | `true` si hubo pago, producto regalado o afiliación; `false` si no. Vacío no pasa |
+| `contenido_comercial.activo` | `true` si promueves tu propio negocio (con `tu_marca`) o si hubo pago, producto regalado o afiliación (con `contenido_de_marca`); `false` si no. Vacío no pasa |
 | los dos flags | siempre `false` en el archivo |
 
 ## 2. Privacidades
@@ -127,7 +127,8 @@ según la documentación vigente de Content Posting
 La lista para subirlo a mano desde la app:
 1. Archivo del video y la descripción para copiar (de `palabra-clave`).
 2. Privacidad que elegiste.
-3. Interruptor de contenido comercial si hubo pago, regalo o afiliación.
+3. Interruptor de contenido comercial: «Tu marca» si promueves tu negocio; «Contenido de marca» si hubo pago, regalo o
+   afiliación.
 4. Etiqueta de contenido hecho con IA si el video tiene imágenes realistas generadas.
 5. Música: en cuenta de empresa, de la Commercial Music Library.
 6. Content Check Lite antes de publicar, si te aparece.

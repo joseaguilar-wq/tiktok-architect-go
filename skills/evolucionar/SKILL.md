@@ -54,7 +54,7 @@ Lee `memoria/bitacora.md`, `memoria/aprendizajes.md`, `memoria/reglas.md`, `memo
 las revisiones anteriores (`trabajo/*-evolucion/`). Luego las métricas, de la fuente que haya:
 - **Pegadas o exportadas:** pídelas si no las trae: «Pégame los números de tus últimos videos o pásame el export de
   TikTok Studio (en la computadora: tiktok.com/tiktokstudio → Analytics → Export Data, en CSV o XLSX). Expórtalo
-  cada mes: lo de más de 60 días ya no se recupera; los datos de seguidores llegan a un año». Los nombres de los menús
+  cada mes y guarda el archivo aquí; los datos de seguidores llegan a un año». Los nombres de los menús
   pueden cambiar. Guarda el archivo tal cual en `trabajo/<AAAA-MM-DD>-evolucion/` y anota en `datos.md` su fecha y
   fuente.
 - **Conector:** si hay uno en `.mcp.json` o en la sesión (herramientas con «zernio» en el nombre) que lee métricas (Zernio: métricas por video con 24 a 48 horas de retraso,

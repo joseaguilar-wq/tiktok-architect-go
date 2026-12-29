@@ -1,9 +1,10 @@
 ---
 name: antes-de-subir
 description: >-
-  ES: Revisa un video de TikTok contra las normas antes de publicarlo: interruptor de contenido comercial si hubo
-  pago, regalo o afiliación (y que no quede privado), industrias prohibidas, etiqueta de IA, Commercial Music Library
-  en cuentas de empresa, material reutilizado sin aporte propio, testimonios inventados y requisitos por país; recuerda
+  ES: Revisa un video de TikTok contra las normas antes de publicarlo: interruptor de contenido comercial si
+  promueves tu propio negocio o si hubo pago, regalo o afiliación (y que no quede privado), industrias prohibidas,
+  etiqueta de IA, Commercial Music Library en cuentas de empresa, material reutilizado sin aporte propio, testimonios
+  inventados y requisitos por país; recuerda
   Content Check Lite. Un script devuelve bloqueos y avisos con su regla. Úsala cuando digan «¿me pueden bajar este
   video?», «revisa este TikTok antes de subirlo», «me pagaron por este video, ¿qué marco?», «¿puedo usar esta
   canción?», aunque no digan «normas». No publica (skill programar-video) ni escribe la descripción (skill
@@ -31,23 +32,27 @@ cada punto de la ficha; `revisar-ficha.mjs` dice qué bloquea y qué conviene re
    skill `empezar` en una línea.
 2. **Siempre preguntas por pago, regalo o afiliación**, aunque `CONTENIDO_DE_MARCA` diga «no»: basta un producto
    regalado o un enlace de afiliado para que sea contenido de marca.
-3. **Las decisiones son de la persona.** No marcas por ella si es IA, si hubo pago o qué música usó: preguntas. Una
+3. **También preguntas si el video promueve lo propio** (`promueve_lo_propio`): su negocio, su producto o su servicio.
+   TikTok pide el aviso aunque nadie haya pagado, con «Tu marca». En una cuenta de empresa casi siempre es «sí»: dilo así
+   y confirma. El script bloquea si queda sin decidir.
+4. **Las decisiones son de la persona.** No marcas por ella si es IA, si hubo pago o qué música usó: preguntas. Una
    decisión vacía bloquea.
-4. **Con industria prohibida y contenido de marca, no ayudas a publicarlo.** Lo dices claro y propones otro tema.
-5. **Nada inventado, tampoco reglas.** Cada aviso sale del script o de
+5. **Con industria prohibida y contenido de marca, no ayudas a publicarlo.** Lo dices claro y propones otro tema.
+6. **Nada inventado, tampoco reglas.** Cada aviso sale del script o de
    [references/normas.md](references/normas.md), con su fecha. Si la referencia tiene más de 6 meses, dilo: las
    normas cambian.
-6. **No publica ni marca nada en TikTok.** Los interruptores se activan en la app al subir o en la vista previa de
+7. **No publica ni marca nada en TikTok.** Los interruptores se activan en la app al subir o en la vista previa de
    `programar-video`.
-7. **No es asesoría legal.** Es una revisión contra las normas publicadas de TikTok; para dudas de contratos o leyes
+8. **No es asesoría legal.** Es una revisión contra las normas publicadas de TikTok; para dudas de contratos o leyes
    de tu país, un abogado.
-8. **Cierre fijo:** bloque listo para copiar + `recibo.md` (formato de `.claude/rules/trabajo.md`) + «¿lo apruebas?».
+9. **Cierre fijo:** bloque listo para copiar + `recibo.md` (formato de `.claude/rules/trabajo.md`) + «¿lo apruebas?».
    Con «sí»: `Estado: aprobado` en el recibo y una línea en `memoria/bitacora.md`.
 
 ## Pasos
 
 1. **Llenar la ficha.** Toma de `CLAUDE.md` lo que ya se sabe y pregunta el resto en una sola pregunta agrupada:
-   ¿hubo pago, producto regalado o enlace de afiliado? ¿hay escenas o personas realistas hechas o muy editadas con IA?
+   ¿el video promueve tu negocio o tu producto? ¿hubo pago, producto regalado o enlace de afiliado de otra marca? ¿hay
+   escenas o personas realistas hechas o muy editadas con IA?
    ¿qué música lleva? ¿usa material de otros (clips, fotos, videos ajenos) y qué le agregas tú? ¿hay testimonios?
    ¿el producto es para menores o es un tráiler? Escribe `ficha.json` en `trabajo/<AAAA-MM-DD>-ficha-<tema-corto>/`
    con el formato de la referencia. **Listo cuando** cada decisión tiene valor o la persona dijo que no sabe (y queda

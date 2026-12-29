@@ -18,10 +18,10 @@ conector que ella conecta con su cuenta.
 
 | Conector | Qué lee o hace | ¿Escribe? (siempre espera «sí» y la guardia lo frena) | Tipo | URL o ruta oficial | Variable de `.env` | De dónde sale la llave |
 |---|---|---|---|---|---|---|
-| **Export de TikTok Studio** (recomendado para empezar) | Analítica por video de los últimos 60 días y seguidores de hasta un año (edad, género, países, horas activas). Los términos de búsqueda no salen completos: se copian a mano | No | archivo CSV o XLSX, solo desde computadora | `https://www.tiktok.com/tiktokstudio` → Analytics → Export Data | ninguna | No hay llave |
+| **Export de TikTok Studio** (recomendado para empezar) | Analítica por video (la Academia de Creadores de TikTok dice que hasta 365 días por descarga) y seguidores de hasta un año (edad, género, países, horas activas). Los términos de búsqueda no salen completos: se copian a mano | No | archivo CSV o XLSX, solo desde computadora | `https://www.tiktok.com/tiktokstudio` → Analytics → Export Data | ninguna | No hay llave |
 | **Descargar tus datos** | Archivo de la cuenta: perfil, publicaciones, historial de comentarios | No | archivo TXT o JSON (tarda días) | `https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data` | ninguna | En la app: Perfil → Menú → Ajustes y privacidad → Cuenta → Descargar tus datos |
 | **Creator Search Insights** | Búsquedas con demanda y pocos videos | No | pegado (la persona copia o hace captura) | En la app, busca «creator search insights» | ninguna | No hay llave |
-| **Zernio** (no se usa en Grupo Ortiz) | Cuentas, posts y su estado, analítica (básica con cualquier cuenta; con conexión por la app TikTok for Business: guardados, alcance, tiempo visto, tasa de finalización, fuentes de tráfico y curva de retención), comentarios y DMs | **Sí**: publica o programa (directo o como borrador), contesta comentarios (es público) y contesta DMs (solo respuestas, solo cuentas de negocio fuera del Espacio Económico Europeo, Suiza y Reino Unido) | `http` | `https://mcp.zernio.com/v2/mcp` | ninguna si firmas con tu cuenta; opcional `ZERNIO_API_KEY` | Firma: al conectar, Claude Code abre el navegador. Llave: `https://zernio.com/dashboard/api-keys` |
+| **Zernio** (opcional) | Cuentas, posts y su estado, analítica (básica con cualquier cuenta; con conexión por la app TikTok for Business: guardados, alcance, tiempo visto, tasa de finalización, fuentes de tráfico y curva de retención), comentarios y DMs | **Sí**: publica o programa (directo o como borrador), contesta comentarios (es público) y contesta DMs (solo respuestas, solo cuentas de negocio fuera del Espacio Económico Europeo, Suiza y Reino Unido) | `http` | `https://mcp.zernio.com/v2/mcp` | ninguna si firmas con tu cuenta; opcional `ZERNIO_API_KEY` | Firma: al conectar, Claude Code abre el navegador. Llave: `https://zernio.com/dashboard/api-keys` |
 | **API oficial de TikTok** (Content Posting y Display), solo con app ya aprobada | Opciones de privacidad de la cuenta, estado de una publicación, perfil, conteos y lista de tus videos públicos (sin retención) | **Sí**: publica o sube como borrador; sin auditoría todo sale en privado | API REST (la llama Claude con curl o un script de la persona) | `https://developers.tiktok.com/doc/content-posting-api-get-started` · `https://developers.tiktok.com/doc/display-api-overview` | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_ACCESS_TOKEN` | `https://developers.tiktok.com/apps`. TikTok no aprueba apps de uso personal |
 | **MCP de anuncios de TikTok for Business** (oficial; no se instala por defecto) | Cuentas publicitarias, reportes, audiencias, creativos | **Sí, gasta dinero**: la guardia lo frena siempre | `http` | `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer` | ninguna | Firmas con tu cuenta de TikTok for Business al conectar |
 | **TikTok Shop Partner API** (oficial; solo México o España y quien ya es desarrollador; el agente no la usa) | Pedidos, productos, envíos, finanzas | **Sí**: productos, precios, stock, pedidos; la guardia lo frena | API REST | `https://partner.tiktokshop.com/docv2/page/developer-onboarding` | `TIKTOK_SHOP_APP_KEY`, `TIKTOK_SHOP_APP_SECRET` | Partner Center de TikTok Shop; tu tienda autoriza la app |
@@ -71,20 +71,32 @@ Lo que conviene saber (revisado en la documentación de Zernio y de TikTok el 20
 - Costos: en Zernio las primeras 2 cuentas conectadas no se cobran y desde la tercera cobra por mes (visto el
   2026-12-28 en `https://zernio.com/pricing`; di que lo confirme ahí). La API oficial no cobra. El MCP
   de anuncios no cobra por conectarse, pero lo que crea sí gasta presupuesto real.
-- El export de TikTok Studio guarda 60 días: pide exportar cada mes y guardar el archivo en el proyecto.
+- Pide exportar de TikTok Studio cada mes y guardar el archivo en el proyecto: cuántos días deja bajar puede cambiar por
+  cuenta (la Academia de Creadores dice hasta 365 por descarga; otras páginas hablan de 60).
 
 No entran: la Research API (solo academia y organizaciones sin fines de lucro), la Commercial Content API (solo datos
 de la Unión Europea), Composio para TikTok (pide tu propia app de TikTok), Postiz (herramienta de terceros) y
 cualquier «MCP de TikTok orgánico» (no existe uno oficial). Nunca: scraping, cookies de sesión ni librerías no
 oficiales que se hacen pasar por la app; la guardia los niega siempre.
 
-## En Grupo Ortiz: conectores apagados
-La ruta en Grupo Ortiz es **ninguno**: la persona exporta de TikTok Studio cada lunes. No preguntes por conectores, no
-sugieras Zernio ni ningún otro servicio y no escribas `mcpServers`. En `CONECTORES` pon «Ninguno: exportas de TikTok
-Studio cada lunes». En Grupo Ortiz no se conectan servicios externos a las cuentas de la
-empresa: si la persona lo pide, díselo y sigue sin conector. Si ya hay herramientas de un conector en la sesión,
-anótalo en `CONECTORES` tal como está y no agregues nada más. Lo que sigue en este archivo solo aplica en ese
-caso.
+## En Grupo Ortiz: Zernio es opcional
+Antes de ofrecerlo, mira si ya hay herramientas con «zernio» en el nombre en esta sesión. Si las hay, ya está conectado:
+dilo, no lo ofrezcas, no escribas `mcpServers` y pon en `CONECTORES` «Zernio, desde tu cuenta de Claude» (si viene del
+`.mcp.json` de la carpeta, «Zernio, conectado en este proyecto»).
+
+Si no, ofrece una sola vez, en el mismo mensaje, las dos salidas:
+- **Sin conectar** (para empezar): exporta de TikTok Studio cada lunes y sube los videos a mano. En `CONECTORES`:
+  «Ninguno: exportas de TikTok Studio cada lunes».
+- **Conectar Zernio**: lees sus números, programas videos y mandas las respuestas aprobadas desde aquí.
+
+Al ofrecerlo di siempre: es un servicio externo que recibe permisos sobre la cuenta de TikTok de la empresa; lo decide
+quien es responsable de esa cuenta; las primeras 2 cuentas conectadas no se cobran y desde la tercera sí (que lo confirme
+en `https://zernio.com/pricing`). La cuenta de Zernio la abre la persona con su correo de la empresa: tú no creas cuentas,
+no aceptas permisos por ella y no pides contraseñas. El enlace es `https://zernio.com`, sin códigos de referido.
+
+**Qué forma usar.** La cuenta de Claude es de una organización: con la forma A, un dueño de la organización tiene que
+agregar el conector antes. Usa la **forma B** (en el proyecto, `.mcp.json`), que no depende de nadie más. La A solo si
+Zernio ya le aparece en su cuenta de Claude. No sugieras ningún otro servicio.
 
 ## Cómo se escribe en `respuestas.json`
 La clave `mcpServers` va igual que en `.mcp.json`. Reglas que el instalador comprueba por código:

@@ -7,7 +7,7 @@ encuentras uno, busca la palabra («Analytics», «Export»).
 
 1. Entra a tiktok.com en el navegador de tu computadora (la app del celular no exporta).
 2. Tu foto de perfil → TikTok Studio → Analytics.
-3. Elige el rango antes de exportar: 7, 28 o 60 días, o uno propio.
+3. Elige el rango antes de exportar. Para la primera vez, 60 días o más.
 4. Botón «Export Data» arriba a la derecha. Elige CSV o Excel (.xlsx).
 5. Pásame la ruta del archivo.
 
@@ -15,7 +15,8 @@ Lo que trae: un resumen de la cuenta, una tabla por video (vistas, alcance, tiem
 comentarios, likes) y, aparte, los datos de seguidores. TikTok no publica la lista exacta de columnas: el script las
 lee por nombre, en español o inglés, y te dice cuáles no entendió.
 
-**Guárdalo cada mes.** Casi todo cubre una ventana de 60 días y lo que sale de ahí no se recupera.
+**Guárdalo cada mes.** La Academia de Creadores de TikTok dice que se pueden bajar hasta 365 días por descarga; otras
+páginas hablan de 60. Con tu copia mensual no dependes de cuál aplique en tu cuenta.
 
 ## 2. Archivo de seguidores
 

@@ -6,7 +6,8 @@ description: >-
   horas, calcula guardados y compartidos por mil vistas y el peso de «Para ti» y Búsqueda, propone qué rehacer y
   revisa si hay una racha que haga pensar en una restricción. Úsala cuando digan «revisa mis números de TikTok»,
   «¿por qué no crece mi cuenta?», «¿me están castigando?», «me quedo en 200 vistas», «qué funcionó esta semana»,
-  aunque no digan «lectura». No es para ver en qué segundo se va la gente (skill donde-se-van). EN: Reads your TikTok Studio export or Zernio analytics against your own
+  aunque no digan «lectura». No es para ver en qué segundo se va la gente (skill donde-se-van) ni para saber si ya
+  puedes cobrar (skill umbral-de-cobro). EN: Reads your TikTok Studio export or Zernio analytics against your own
   median. Use when «review my TikTok numbers», «why am I stuck at 200 views».
 license: MIT
 metadata:
@@ -47,8 +48,8 @@ y qué probar, y contestas sin rodeos la pregunta de las 200 vistas.
 
 1. **Conseguir los datos.** Pide el export de TikTok Studio (ruta en
    [references/como-exportar.md](references/como-exportar.md)) o, si conectó Zernio, trae la analítica de posts con
-   sus herramientas de lectura y guárdala como JSON. Pide también sus seguidores de hoy. Recuérdale que Studio guarda
-   unos 60 días: hay que exportar cada mes y guardar el archivo. **Listo cuando** el archivo está en
+   sus herramientas de lectura y guárdala como JSON. Pide también sus seguidores de hoy. Recuérdale que
+   conviene exportar cada mes y guardar el archivo. **Listo cuando** el archivo está en
    `trabajo/<AAAA-MM-DD>-lectura/`.
 
 2. **Limpiar:**
@@ -74,7 +75,7 @@ y qué probar, y contestas sin rodeos la pregunta de las 200 vistas.
    **Listo cuando** cada respuesta cabe en tres líneas y trae su número.
 
 6. **Entregar** en `lectura.md`: tabla de videos ordenada por veces tu mediana, «haz más · deja · prueba», videos a
-   rehacer, la nota de restricción, avisos (60 días, 48 horas), recibo y «¿lo apruebas?». **Listo cuando**
+   rehacer, la nota de restricción, avisos (copia mensual, 48 horas), recibo y «¿lo apruebas?». **Listo cuando**
    `numeros.json`, `diagnostico.json`, `lectura.md` y `recibo.md` existen y preguntaste.
 
 ## Cuándo leer más
@@ -88,7 +89,7 @@ y qué probar, y contestas sin rodeos la pregunta de las 200 vistas.
 ## Qué NO hace
 
 - No lee la curva de retención ni el segundo en que se va la gente: eso es `donde-se-van`.
-- No dice si ya puedes cobrar. No promete vistas.
+- No dice si ya puedes cobrar: eso es `umbral-de-cobro`. No promete vistas.
 - No afirma que la cuenta esté castigada: como mucho, «sospecha» con la regla del script.
 - No cambia la memoria del agente: eso lo propone `evolucionar`.
 - No baja datos de TikTok con robots.

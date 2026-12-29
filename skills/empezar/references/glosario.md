@@ -38,4 +38,4 @@ principal, la memoria es su libreta, las reglas son el reglamento de la oficina 
 | Retención | Cuánta gente sigue viendo segundo a segundo. La curva dice en qué segundo se van |
 | Lote | La tanda de videos de la semana: se planean, se graban y se publican juntos |
 | Creator Search Insights | La sección de TikTok que enseña qué busca la gente y dónde hay pocos videos |
-| Interruptor de contenido comercial | El botón de TikTok que avisa que un video tiene pago, regalo o comisión. Es obligatorio en esos casos |
+| Interruptor de contenido comercial | El botón de TikTok que avisa que un video es promocional: «Tu marca» si promueves tu propio negocio, «Contenido de marca» si otra marca te pagó, te regaló producto o te da comisión. Es obligatorio en los dos casos |

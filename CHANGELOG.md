@@ -3,6 +3,18 @@
 Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones [semver](https://semver.org/lang/es/).
 
+## 1.1.0-go.3 — 2026-12-29
+
+### Agregado
+- `umbral-de-cobro` y `margen-tienda`: con ellas son 15 skills.
+- Conexión opcional con Zernio, en la carpeta de la cuenta.
+- `antes-de-subir` revisa si el video promueve a la propia empresa (`promueve_lo_propio`). TikTok pide el aviso «Tu
+  marca» también en ese caso; en una cuenta de empresa, si no se decide, no pasa.
+- Guía para Marketing completa: primer video paso a paso, conexión, las 15 skills, dinero, prompts listos y preguntas.
+
+### Corregido
+- Se decía que TikTok Studio solo guarda 60 días. La Academia de Creadores habla de hasta 365 días por descarga.
+
 ## 1.1.0-go.2 — 2026-12-28
 
 ### Cambiado
